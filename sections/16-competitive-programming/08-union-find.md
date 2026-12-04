@@ -1,6 +1,6 @@
 # Union-Find (Disjoint Set Union) Pattern
 
-[Home](../README.md) > [Union-Find Pattern](./README.md) > Question 8
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Union-Find Pattern](./README.md) > Question 8
 
 ---
 

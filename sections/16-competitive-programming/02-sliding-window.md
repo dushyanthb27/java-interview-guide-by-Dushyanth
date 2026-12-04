@@ -1,6 +1,6 @@
 # Sliding Window Pattern
 
-[Home](../README.md) > [Sliding Window Pattern](./README.md) > Question 2
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Sliding Window Pattern](./README.md) > Question 2
 
 ---
 

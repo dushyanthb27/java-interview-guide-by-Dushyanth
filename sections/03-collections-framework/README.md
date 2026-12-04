@@ -62,3 +62,4 @@ You'll learn how these data structures work under the hood, their performance ch
 - [Generics & Type System](../09-generics-type-system/README.md) — Type safety and wildcards in collections
 - [Java 8+ Features](../06-java8-plus-features/README.md) — Streams API and functional collection operations
 - [Multithreading & Concurrency](../04-multithreading-concurrency/README.md) — Thread-safety and concurrent programming
+- [Competitive Programming & Algorithm Patterns](../16-competitive-programming/README.md) — Algorithm patterns using collections (sliding window, two pointers, monotonic stack)

@@ -1,6 +1,6 @@
 # Segment Tree & Fenwick Tree Pattern
 
-[Home](../README.md) > [Segment Tree & Fenwick Tree Pattern](./README.md) > Question 12
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Segment Tree & Fenwick Tree Pattern](./README.md) > Question 12
 
 ---
 

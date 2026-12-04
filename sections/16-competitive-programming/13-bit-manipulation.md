@@ -1,6 +1,6 @@
 # Bit Manipulation Pattern
 
-[Home](../README.md) > [Bit Manipulation Pattern](./README.md) > Question 13
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Bit Manipulation Pattern](./README.md) > Question 13
 
 ---
 

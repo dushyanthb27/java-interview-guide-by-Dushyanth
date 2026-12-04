@@ -1,6 +1,6 @@
 # Dynamic Programming Pattern
 
-[Home](../README.md) > [Dynamic Programming Pattern](./README.md) > Question 6
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Dynamic Programming Pattern](./README.md) > Question 6
 
 ---
 

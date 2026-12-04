@@ -1,6 +1,6 @@
 # Monotonic Stack/Queue Pattern
 
-[Home](../README.md) > [Monotonic Stack/Queue Pattern](./README.md) > Question 7
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Monotonic Stack/Queue Pattern](./README.md) > Question 7
 
 ---
 

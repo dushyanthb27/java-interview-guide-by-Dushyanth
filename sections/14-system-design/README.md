@@ -43,3 +43,4 @@ System design questions in Java interviews test your ability to apply Java conce
 - [Multithreading & Concurrency](../04-multithreading-concurrency/README.md)
 - [Collections Framework](../03-collections-framework/README.md)
 - [Performance Optimization](../12-performance-optimization/README.md)
+- [Competitive Programming & Algorithm Patterns](../16-competitive-programming/README.md) - Graph algorithms, Union-Find, and Trie for system design problems

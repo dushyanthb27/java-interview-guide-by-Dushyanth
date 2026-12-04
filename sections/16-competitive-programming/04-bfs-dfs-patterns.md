@@ -1,6 +1,6 @@
 # BFS/DFS Pattern
 
-[Home](../README.md) > [BFS/DFS Pattern](./README.md) > Question 4
+[Home](../../README.md) > [Competitive Programming](./README.md) > [BFS/DFS Pattern](./README.md) > Question 4
 
 ---
 

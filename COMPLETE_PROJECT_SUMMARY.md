@@ -8,16 +8,16 @@ This document provides a comprehensive overview of the entire Java Core Intervie
 
 ## 📊 Project Statistics
 
-### Main Content (15 Sections)
+### Main Content (16 Sections)
 | Metric | Value |
 |--------|-------|
-| **Total Sections** | 15 (13 core + 2 bonus) |
-| **Total Questions** | 215 |
-| **Total Question Files** | 215 |
-| **Section README Files** | 15 |
-| **Main Content Files** | 231 |
-| **Total Lines** | 57,293 |
-| **Total Size** | 2.48 MB |
+| **Total Sections** | 16 (13 core + 3 bonus) |
+| **Total Questions** | 228 |
+| **Total Question Files** | 228 |
+| **Section README Files** | 16 |
+| **Main Content Files** | 245 |
+| **Total Lines** | 60,500+ |
+| **Total Size** | 2.65 MB |
 
 ### Bonus Content (11 Categories)
 | Category | Files | Lines | Size |
@@ -38,10 +38,10 @@ This document provides a comprehensive overview of the entire Java Core Intervie
 ### Grand Total
 | Metric | Value |
 |--------|-------|
-| **Total Files** | 344 |
-| **Total Lines** | 120,946 |
-| **Total Size** | 4.63 MB |
-| **Average File Size** | 351 lines, 13.5 KB |
+| **Total Files** | 358 |
+| **Total Lines** | 124,153+ |
+| **Total Size** | 4.80 MB |
+| **Average File Size** | 346 lines, 13.7 KB |
 
 ---
 
@@ -189,6 +189,22 @@ This document provides a comprehensive overview of the entire Java Core Intervie
 - Production incidents
 - Cross-team communication
 - **Files**: 11 (README + 10 questions)
+
+### Section 16: Competitive Programming & Algorithm Patterns (13 patterns)
+- Two Pointers Pattern
+- Sliding Window Pattern
+- Binary Search Pattern
+- BFS/DFS Pattern
+- Backtracking Pattern
+- Dynamic Programming Pattern
+- Monotonic Stack/Queue Pattern
+- Union-Find (Disjoint Set) Pattern
+- Topological Sort Pattern
+- Trie (Prefix Tree) Pattern
+- Graph Algorithms Pattern
+- Segment Tree & Fenwick Tree Pattern
+- Bit Manipulation Pattern
+- **Files**: 14 (README + 13 patterns)
 
 ---
 
@@ -345,7 +361,7 @@ Comprehensive testing strategies:
 ## 🎯 Key Features
 
 ### Main Content
-✅ **215 comprehensive questions** across 15 sections
+✅ **228 comprehensive questions** across 16 sections
 ✅ **Difficulty levels** from Junior (🟢) to Staff/Principal (🔴)
 ✅ **In-depth answers** (150-600+ lines each)
 ✅ **Code examples** with anti-patterns (❌) and best practices (✅)
@@ -355,6 +371,8 @@ Comprehensive testing strategies:
 ✅ **Follow-up questions** (2-3 per question)
 ✅ **Related topic links** for cross-reference
 ✅ **JVM internals** explanations where relevant
+✅ **Algorithm patterns** for big tech interviews (Google, Meta, Amazon, etc.)
+✅ **Company-specific frequency rankings** for competitive programming patterns
 
 ### Bonus Content
 ✅ **10 cheat sheets** for quick reference
@@ -469,6 +487,7 @@ Comprehensive testing strategies:
 | Frameworks | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | | |
 | System Design | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | | |
 | Behavioral | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | | | |
+| Competitive Programming | 13 | | | | | | ✅ | | |
 
 ---
 
@@ -487,6 +506,8 @@ After completing this guide, you will:
 ✅ Write comprehensive test suites
 ✅ Apply advanced patterns (DDD, CQRS, Event Sourcing)
 ✅ Handle real-world production scenarios
+✅ Master competitive programming patterns for big tech interviews
+✅ Understand algorithm complexity and optimization techniques
 
 ### Interview Skills
 ✅ Solve technical problems systematically
@@ -533,10 +554,10 @@ This guide is designed to be comprehensive and self-contained. However:
 
 ## 📝 Version Information
 
-- **Guide Version**: 2026 Edition
+- **Version**: 2026 Edition
 - **Java Target**: Java 17+ (with Java 21 features)
-- **Last Updated**: 2026
-- **Total Content**: 344 files, 120,946 lines, 4.63 MB
+- **Last Updated**: December 4, 2026
+- **Total Content**: 358 files, 124,153+ lines, 4.80 MB
 
 ---
 
@@ -566,6 +587,7 @@ This comprehensive guide was created to help Java developers excel in technical 
 - **[Section 13: Framework Integration](./sections/13-framework-integration/README.md)**
 - **[Section 14: System Design](./sections/14-system-design/README.md)**
 - **[Section 15: Behavioral Scenarios](./sections/15-behavioral-scenarios/README.md)**
+- **[Section 16: Competitive Programming & Algorithm Patterns](./sections/16-competitive-programming/README.md)**
 - **[Cheat Sheets](./bonus/cheat-sheets/README.md)**
 - **[Glossary](./bonus/glossary/README.md)**
 - **[Resources](./bonus/resources/README.md)**

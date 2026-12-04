@@ -1,6 +1,6 @@
 # Graph Algorithms Pattern
 
-[Home](../README.md) > [Graph Algorithms Pattern](./README.md) > Question 11
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Graph Algorithms Pattern](./README.md) > Question 11
 
 ---
 

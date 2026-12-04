@@ -1,6 +1,6 @@
 # Backtracking Pattern
 
-[Home](../README.md) > [Backtracking Pattern](./README.md) > Question 5
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Backtracking Pattern](./README.md) > Question 5
 
 ---
 

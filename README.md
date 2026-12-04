@@ -1,11 +1,11 @@
 # Java Core Interview Guide 2026
 
 [![Java](https://img.shields.io/badge/Java-17%2B-orange?style=for-the-badge&logo=openjdk)](https://openjdk.org/)
-[![Questions](https://img.shields.io/badge/Questions-215-blue?style=for-the-badge)](.)
+[![Questions](https://img.shields.io/badge/Questions-228-blue?style=for-the-badge)](.)
 [![Year](https://img.shields.io/badge/Year-2026-green?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
-> A comprehensive Java interview preparation guide covering **215 questions** from Junior to Staff/Principal level, with in-depth answers, code examples, performance analysis, and real-world scenarios.
+> A comprehensive Java interview preparation guide covering **228 questions** from Junior to Staff/Principal level, with in-depth answers, code examples, performance analysis, real-world scenarios, and competitive programming patterns for big tech interviews.
 
 ---
 
@@ -61,6 +61,7 @@
 - **Week 3-4**: Sections 4-6 (Concurrency, Exceptions, Java 8+ Features)
 - **Week 5-6**: Sections 7-10 (JVM, I/O, Generics, Memory)
 - **Week 7-8**: Sections 11-15 (Security, Performance, Frameworks, System Design, Behavioral)
+- **Week 9+**: Section 16 (Competitive Programming & Algorithm Patterns for Big Tech)
 
 ### For Quick Review
 - Focus on 🟢 and 🟡 questions for rapid refresher
@@ -102,9 +103,12 @@ This guide covers features from **Java 8 through Java 21+**, with emphasis on:
 
 ---
 
-## Bonus Content
+## Bonus Content & Algorithmic Patterns
 
-In addition to the 215 interview questions, this guide includes comprehensive bonus materials to support your preparation:
+In addition to the 215 core interview questions, this guide includes comprehensive bonus materials and algorithmic patterns to support your preparation for top-tier tech companies like Google, Meta, and Amazon:
+
+### Algorithmic Patterns (Section 16)
+- **Competitive Programming & Algorithm Patterns** - 13 essential patterns (Two Pointers, Sliding Window, Binary Search, BFS/DFS, Backtracking, Dynamic Programming, Monotonic Stack, Union-Find, Topological Sort, Trie, Graph Algorithms, Segment/Fenwick Tree, Bit Manipulation) with frequency heatmaps for Google, Meta, Amazon, Microsoft, Netflix, and Apple.
 
 ### Quick Reference Materials
 - **[Cheat Sheets](./bonus/cheat-sheets/README.md)** - 10 quick reference guides (Collections, Concurrency, Streams, JVM Flags, Testing, Design Patterns)

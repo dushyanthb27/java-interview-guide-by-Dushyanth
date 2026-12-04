@@ -1,6 +1,6 @@
 # Binary Search Pattern
 
-[Home](../README.md) > [Binary Search Pattern](./README.md) > Question 3
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Binary Search Pattern](./README.md) > Question 3
 
 ---
 

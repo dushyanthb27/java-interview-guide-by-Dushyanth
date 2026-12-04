@@ -50,3 +50,4 @@ Performance optimization requires understanding JVM internals, data structures, 
 - [JVM Internals](../07-jvm-internals/README.md)
 - [Memory Management](../10-memory-management/README.md)
 - [Multithreading & Concurrency](../04-multithreading-concurrency/README.md)
+- [Competitive Programming & Algorithm Patterns](../16-competitive-programming/README.md) - Algorithm complexity and optimization patterns

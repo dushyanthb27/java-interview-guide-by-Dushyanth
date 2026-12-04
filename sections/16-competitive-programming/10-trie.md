@@ -1,6 +1,6 @@
 # Trie (Prefix Tree) Pattern
 
-[Home](../README.md) > [Trie Pattern](./README.md) > Question 10
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Trie Pattern](./README.md) > Question 10
 
 ---
 

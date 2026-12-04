@@ -1,6 +1,6 @@
 # Two Pointers Pattern
 
-[Home](../README.md) > [Two Pointers Pattern](./README.md) > Question 1
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Two Pointers Pattern](./README.md) > Question 1
 
 ---
 

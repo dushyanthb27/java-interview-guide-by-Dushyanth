@@ -1,6 +1,6 @@
 # Topological Sort Pattern
 
-[Home](../README.md) > [Topological Sort Pattern](./README.md) > Question 9
+[Home](../../README.md) > [Competitive Programming](./README.md) > [Topological Sort Pattern](./README.md) > Question 9
 
 ---
 
