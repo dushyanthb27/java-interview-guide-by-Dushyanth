@@ -49,7 +49,8 @@
 | 13 | [Framework Integration](./sections/13-framework-integration/README.md) | 8 | Spring, Hibernate, JUnit, Maven/Gradle |
 | 14 | [System Design (Bonus)](./sections/14-system-design/README.md) | 10 | Thread pool, cache, connection pool, rate limiter |
 | 15 | [Behavioral Scenarios (Bonus)](./sections/15-behavioral-scenarios/README.md) | 10 | Leadership, debugging, code review, incident response |
-| | **Total** | **215** | |
+| 16 | [Competitive Programming & Algorithm Patterns](./sections/16-competitive-programming/README.md) | 13 | Two Pointers, Sliding Window, Binary Search, BFS/DFS, Backtracking, DP, Monotonic Stack, Union-Find, Topological Sort, Trie, Graph Algorithms, Segment/Fenwick Tree, Bit Manipulation |
+| | **Total** | **228** | |
 
 ---
 
