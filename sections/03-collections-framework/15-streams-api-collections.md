@@ -153,6 +153,43 @@ String[] nameArray = employees.stream()
     .toArray(String[]::new);
 ```
 
+### Modern Collectors (Java 12+)
+
+```java
+List<Employee> employees = getEmployees();
+
+// ✅ teeing - combine two collectors into one (Java 12+)
+var summary = employees.stream()
+    .collect(Collectors.teeing(
+        Collectors.averagingDouble(Employee::getSalary),  // First collector
+        Collectors.counting(),                             // Second collector
+        (avgSalary, count) -> avgSalary + " (avg of " + count + " employees)"
+    ));
+// Returns: "75000.0 (avg of 10 employees)"
+
+// ✅ filtering - filter elements before collecting downstream (Java 12+)
+Map<String, List<Employee>> highEarnersByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::getDepartment,
+        Collectors.filtering(
+            e -> e.getSalary() > 80000,
+            Collectors.toList()
+        )
+    ));
+// Only employees with salary > 80000 are in the lists
+
+// ✅ flatMapping - map each element to a stream, then flatten (Java 12+)
+Map<String, List<String>> skillsByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::getDepartment,
+        Collectors.flatMapping(
+            e -> e.getSkills().stream(),
+            Collectors.toList()
+        )
+    ));
+// Maps department -> all skills of employees in that dept (flattened)
+```
+
 ### Key Collectors
 
 ```java

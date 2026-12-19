@@ -149,6 +149,12 @@ deque.peekFirst();
 deque.peekLast();
 deque.pollFirst();
 deque.pollLast();
+
+// Reverse iteration (Java 6+)
+Iterator<String> descIt = deque.descendingIterator();
+while (descIt.hasNext()) {
+    System.out.println(descIt.next());  // Iterates from tail to head
+}
 ```
 
 ### Cache Locality Problem

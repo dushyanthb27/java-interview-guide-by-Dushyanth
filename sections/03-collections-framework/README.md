@@ -17,18 +17,18 @@ You'll learn how these data structures work under the hood, their performance ch
 
 ---
 
-## 🗺️ Interactive Visual Guide
+## 🗺️ Visual Guides
 
-**[📊 Open Interactive Collections Hierarchy Mind Map](./collections-mindmap.html)**
+**[📖 Complete Method Reference (Markdown)](./collections-reference.md)** — Renders natively on GitHub with collapsible sections, visual hierarchy diagrams, and method tables organized by interface, complexity, and Java version.
 
-Explore the complete Java Collections Framework with an interactive tree visualization:
+**[📊 Interactive Collections Hierarchy Mind Map](./collections-mindmap.html)** — Interactive tree visualization:
 - ✅ **Collapsible hierarchy** - Click any interface/class to expand/collapse its children
 - ✅ **All methods with time complexity** - Every method shows O(1), O(n), or O(log n)
 - ✅ **Java version tags** - See when each method was introduced (Java 1.2, 8, 21, etc.)
 - ✅ **Live search** - Instantly find any interface, class, or method
 - ✅ **Dark/Light theme support** - Automatically matches your system preferences
 
-> 💡 **Tip**: Download this HTML file and open it locally, or view it through GitHub Pages for the best interactive experience.
+> 💡 **Tip**: The Markdown reference renders directly in your browser on GitHub. For the interactive HTML mind map, download it and open locally, or view through GitHub Pages.
 
 ---
 
@@ -36,11 +36,6 @@ Explore the complete Java Collections Framework with an interactive tree visuali
 
 | # | Question | Difficulty | File |
 |---|----------|------------|------|
-
-
-
-
-
 
 
 | Q1 | Explain the Java Collection hierarchy | 🟢 | [01-collection-hierarchy.md](./01-collection-hierarchy.md) |
