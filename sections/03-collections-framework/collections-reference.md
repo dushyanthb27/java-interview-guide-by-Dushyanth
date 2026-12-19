@@ -103,11 +103,13 @@
 
 #### Sub-interfaces of Collection&lt;E&gt;
 
+<div style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 12px;">
+
 ##### 🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;
-<details open style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Ordered Sequence with Positional Access</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
+<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">List Methods</summary>
 
 #### Positional Access
@@ -157,11 +159,11 @@
 </details>
 
 ###### List Implementations
-<details open style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
 
 - **🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayList-Specific Methods & Info</summary>
 
   | Method | Description | Complexity | Since |
@@ -178,7 +180,7 @@
   </details>
 
 - **🔹 LinkedList&lt;E&gt;** *(Doubly-linked list - O(1) operations at both ends)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedList-Specific Methods & Info</summary>
 
   | Method | Description | Complexity | Since |
@@ -201,7 +203,7 @@
   </details>
 
 - **🔹 Vector&lt;E&gt;** *(Legacy Synchronized Resizable Array)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Vector-Specific Methods & Info</summary>
 
   | Method | Description | Complexity | Since |
@@ -210,7 +212,7 @@
   </details>
 
 - **🔹 Stack&lt;E&gt;** *(Legacy LIFO Stack extending Vector)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Stack-Specific Methods & Info</summary>
 
   | Method | Description | Complexity | Since |
@@ -225,10 +227,10 @@
 </details>
 
 ##### 🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;
-<details open style="margin-left: 20px; border-left: 3px solid #6f42c1; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Collection with Unique Elements (No Duplicates)</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #a371f7; padding-left: 16px; margin-top: 8px;">
+<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Set Methods</summary>
 
 | Method | Description | Complexity | Since |
@@ -240,11 +242,11 @@
 </details>
 
 ###### Set Implementations
-<details open style="margin-left: 20px; border-left: 3px solid #5a32a3; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
 
 - **🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashSet Characteristics</summary>
 
   | Operation | Complexity | Notes |
@@ -256,7 +258,7 @@
   </details>
 
 - **🔹 LinkedHashSet&lt;E&gt;** *(Maintains insertion order via doubly-linked list)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashSet Characteristics</summary>
 
   | Operation | Complexity | Notes |
@@ -268,7 +270,7 @@
   </details>
 
 - **🌲 TreeSet&lt;E&gt; implements NavigableSet&lt;E&gt;** *(Red-Black tree - sorted order)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeSet & NavigableSet Methods</summary>
 
   | Method | Description | Complexity | Since |
@@ -284,10 +286,10 @@
 </details>
 
 ##### 🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;
-<details open style="margin-left: 20px; border-left: 3px solid #005cc5; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">FIFO Collection & Double-Ended Queue</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #2188ff; padding-left: 16px; margin-top: 8px;">
+<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Queue & Deque Methods</summary>
 
 #### Queue Operations
@@ -306,11 +308,11 @@
 </details>
 
 ###### Queue Implementations
-<details open style="margin-left: 20px; border-left: 3px solid #032f62; padding-left: 16px; margin-top: 8px;">
+<details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
 
 - **🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
   - ✅ Faster than LinkedList (better cache locality)
   - ✅ Preferred for Stack/Queue
@@ -318,7 +320,7 @@
   </details>
 
 - **🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
 
   | Method | Description | Complexity | Since |
@@ -329,7 +331,7 @@
   </details>
 
 - **🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 6px;">
+  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
   <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
 
   | Method | Description | Complexity | Since |
@@ -343,6 +345,8 @@
 </details>
 
 </details>
+
+</div>
 
 </details>
 
