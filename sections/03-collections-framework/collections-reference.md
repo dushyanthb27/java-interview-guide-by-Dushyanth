@@ -42,11 +42,14 @@
 ## Collection Interface Tree
 
 <h2 style="font-size: 26px; font-weight: bold; margin-top: 16px;">🌳 1. Iterable&lt;T&gt;</h2>
-<details style="margin-left: 20px; border-left: 3px solid #0366d6; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Root Interface (Enables for-each loops)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #0366d6; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Root Interface (Enables for-each loops)</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #58a6ff; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 Iterable Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Iterable Methods</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -59,11 +62,14 @@
 ---
 
 <h3 style="font-size: 22px; font-weight: bold; margin-top: 20px;">📦 1.1 Collection&lt;E&gt; extends Iterable&lt;T&gt;</h3>
-<details style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Base Interface for Single-Element Collections</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Base Interface for Single-Element Collections</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #85e89d; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 Collection Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Collection Methods</summary>
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -104,11 +110,14 @@
 <h4 style="font-size: 20px; font-weight: bold; margin-top: 16px;">Sub-interfaces of Collection&lt;E&gt;</h4>
 
 <h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;</h4>
-<details style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Ordered Sequence with Positional Access</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Ordered Sequence with Positional Access</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 List Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">List Methods</summary>
 
 #### Positional Access
 | Method | Description | Complexity | Since |
@@ -157,8 +166,11 @@
 </details>
 
 <h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">List Implementations</h5>
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
+
+<div style="margin-top: 12px;">
 
 - **🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*
   <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
@@ -220,16 +232,21 @@
   | `peek()` | Inspects top | O(1) | 1.0 |
   </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
 <h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;</h4>
-<details style="margin-left: 20px; border-left: 3px solid #6f42c1; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Collection with Unique Elements (No Duplicates)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #6f42c1; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Collection with Unique Elements (No Duplicates)</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #a371f7; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 Set Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Set Methods</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -240,8 +257,11 @@
 </details>
 
 <h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Set Implementations</h5>
-<details style="margin-left: 20px; border-left: 3px solid #5a32a3; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #5a32a3; padding-left: 16px; margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
+
+<div style="margin-top: 12px;">
 
 - **🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*
   <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 8px;">
@@ -279,16 +299,21 @@
   | `subSet(E, E)` | Range view | O(log n) | 1.2 |
   </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
 <h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;</h4>
-<details style="margin-left: 20px; border-left: 3px solid #005cc5; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 FIFO Collection & Double-Ended Queue</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #005cc5; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">FIFO Collection & Double-Ended Queue</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #2188ff; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 Queue & Deque Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Queue & Deque Methods</summary>
 
 #### Queue Operations
 | Throws Exception | Returns Special Value | Description | Complexity |
@@ -306,8 +331,11 @@
 </details>
 
 <h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Queue Implementations</h5>
-<details style="margin-left: 20px; border-left: 3px solid #032f62; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #032f62; padding-left: 16px; margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
+
+<div style="margin-top: 12px;">
 
 - **🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*
   <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 8px;">
@@ -340,12 +368,16 @@
   **Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
   </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
 ---
@@ -353,11 +385,14 @@
 ## Map Interface Tree
 
 <h2 style="font-size: 26px; font-weight: bold; margin-top: 16px;">🗺️ 2. Map&lt;K,V&gt;</h2>
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Separate Hierarchy (Key-Value Pairs)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 12px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Separate Hierarchy (Key-Value Pairs)</summary>
+
+<div style="margin-top: 12px;">
 
 <details style="margin-left: 20px; border-left: 3px solid #f66a0a; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">📋 Map Methods</summary>
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Map Methods</summary>
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -378,8 +413,11 @@
 </details>
 
 <h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Map Implementations</h5>
-<details style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 4px 0;">📂 Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
+
+<div style="margin-top: 12px;">
 
 - **🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*
   <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 8px;">
@@ -416,8 +454,10 @@
   | `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
   </details>
 
+</div>
 </details>
 
+</div>
 </details>
 
 ---
