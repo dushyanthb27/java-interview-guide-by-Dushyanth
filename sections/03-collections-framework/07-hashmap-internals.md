@@ -404,6 +404,34 @@ map.putIfAbsent("key", expensiveComputation());
 
 // ✅ Use merge for combining values
 map.merge("key", 1, Integer::sum);  // Increment counter
+
+// ✅ Java 8+ compute methods - atomic compound operations
+// computeIfAbsent - compute only if absent (useful for caches)
+List<String> list = map.computeIfAbsent("key", k -> new ArrayList<>());
+
+// computeIfPresent - compute only if key exists
+map.computeIfPresent("key", (k, v) -> v + 1);  // Increment if exists
+
+// compute - compute unconditionally (replace or add)
+map.compute("key", (k, v) -> v == null ? 1 : v + 1);
+
+// ✅ Java 8+ forEach with action
+map.forEach((k, v) -> System.out.println(k + "=" + v));
+
+// ✅ Java 8+ replaceAll - transform all values
+map.replaceAll((k, v) -> v.toString().toUpperCase());
+
+// ✅ Java 8+ replace - replace only if key exists
+map.replace("key", 1);  // No-op if key not present
+map.replace("key", 1, 2);  // Replace only if current value is 1
+
+// ✅ Java 8+ putIfAbsent - atomic conditional insertion
+map.putIfAbsent("key", "value");
+
+// ✅ Java 8+ computeMinBy/computeMaxBy patterns with stream
+Optional<Map.Entry<String, Integer>> max = map.entrySet()
+    .stream()
+    .max(Map.Entry.comparingByValue());
 ```
 
 ### Performance Summary
@@ -443,9 +471,3 @@ map.merge("key", 1, Integer::sum);  // Increment counter
 ---
 
 [← Previous: LinkedHashSet and TreeSet](./06-linkedhashset-treeset.md) · [Next: LinkedHashMap and TreeMap →](./08-linkedhashmap-treemap.md)
-
-
-### ⚠️ Gotchas
-- **Common Misconception**: Ensure you distinguish compile-time behavior from runtime execution in production environments.
-- **Null Safety & Edge Cases**: Watch out for implicit null unboxing and edge boundary conditions when scaling under high concurrency.
-- **Performance Pitfall**: Inappropriate usage of default APIs without profiling can lead to hidden bottlenecks and memory overhead.

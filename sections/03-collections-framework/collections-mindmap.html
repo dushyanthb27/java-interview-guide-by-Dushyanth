@@ -1,0 +1,660 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Collection Framework Methods Mind Map</title>
+
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f8f9fa;
+  --border: #e1e4e8;
+  --fg: #24292e;
+  --fg-muted: #586069;
+  --accent: #0366d6;
+  --accent-hover: #0256c7;
+  --success: #28a745;
+  --warning: #ffa500;
+  --code-bg: #f6f8fa;
+  --shadow: rgba(27, 31, 35, 0.04);
+
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --fg: #c9d1d9;
+    --fg-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-hover: #79b8ff;
+    --success: #3fb950;
+    --warning: #d29922;
+    --code-bg: #161b22;
+    --shadow: rgba(1, 4, 9, 0.3);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --fg: #c9d1d9;
+  --fg-muted: #8b949e;
+  --accent: #58a6ff;
+  --accent-hover: #79b8ff;
+  --success: #3fb950;
+  --warning: #d29922;
+  --code-bg: #161b22;
+  --shadow: rgba(1, 4, 9, 0.3);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding-block: 24px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+
+.subtitle {
+  color: var(--fg-muted);
+  font-size: 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.o1 { background: #e3f2fd; color: #1565c0; }
+.on { background: #fff3e0; color: #e65100; }
+.ologn { background: #f3e5f5; color: #6a1b9a; }
+[data-theme="dark"] .o1,
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .o1 { background: #1a237e; color: #90caf9; }
+  :root:not([data-theme="light"]) .on { background: #3e2723; color: #ffb74d; }
+  :root:not([data-theme="light"]) .ologn { background: #4a148c; color: #ce93d8; }
+}
+:root[data-theme="dark"] .o1 { background: #1a237e; color: #90caf9; }
+:root[data-theme="dark"] .on { background: #3e2723; color: #ffb74d; }
+:root[data-theme="dark"] .ologn { background: #4a148c; color: #ce93d8; }
+
+.search-box {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 20px;
+  display: block;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.search-box:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tree-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+/* Tree Structure Styling */
+ul.tree, ul.tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.tree ul {
+  margin-left: 24px;
+  padding-left: 16px;
+  border-left: 2px dashed var(--border);
+  position: relative;
+  display: none; /* Collapsed by default */
+}
+
+ul.tree li {
+  margin: 12px 0;
+  position: relative;
+}
+
+.tree-node-content {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: inline-block;
+  min-width: 300px;
+  box-shadow: 0 1px 3px var(--shadow);
+  transition: all 0.2s;
+}
+
+.tree-node-content:hover {
+  border-color: var(--accent);
+  box-shadow: 0 3px 8px var(--shadow);
+}
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.toggle-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.has-children > .tree-node-content .toggle-btn::before {
+  content: "+";
+}
+
+.has-children.open > .tree-node-content .toggle-btn::before {
+  content: "-";
+}
+
+.has-children.open > ul {
+  display: block;
+}
+
+.node-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--accent);
+  font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+}
+
+.node-desc {
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+
+.methods-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.method-chip {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.method-sig {
+  font-family: "SF Mono", Monaco, "Cascadia Code", monospace;
+  font-weight: 600;
+  color: var(--fg);
+  font-size: 11px;
+}
+
+.method-details {
+  color: var(--fg-muted);
+  font-size: 11px;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.highlight {
+  background: var(--warning);
+  color: #000;
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .tree-node-content {
+    min-width: 100%;
+  }
+  ul.tree ul {
+    margin-left: 12px;
+    padding-left: 8px;
+  }
+}
+</style>
+
+<div class="container">
+  <header>
+    <h1>Java Collections Framework Hierarchy</h1>
+    <p class="subtitle">Interactive Tree Structure with Methods & Complexity</p>
+  </header>
+
+  <input type="text" class="search-box" placeholder="Search interfaces, classes, or methods..." id="searchBox">
+
+  <div class="controls">
+    <button onclick="expandAll()">Expand All</button>
+    <button onclick="collapseAll()">Collapse All</button>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-badge o1">O(1)</span>
+      <span>Constant time</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-badge on">O(n)</span>
+      <span>Linear time</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-badge ologn">O(log n)</span>
+      <span>Logarithmic time</span>
+    </div>
+  </div>
+
+  <div class="tree-container">
+    <ul class="tree" id="collectionTree"></ul>
+  </div>
+</div>
+
+<script>
+const treeData = [
+  {
+    name: "Iterable<T>",
+    type: "Root Interface",
+    desc: "Enables for-each loop support across all collections",
+    methods: [
+      { sig: "iterator()", desc: "Returns an iterator over elements", comp: "O(1)", ver: "1.2" },
+      { sig: "forEach(Consumer action)", desc: "Performs action for each element", comp: "O(n)", ver: "8" },
+      { sig: "spliterator()", desc: "Creates a Spliterator", comp: "O(1)", ver: "8" }
+    ],
+    children: [
+      {
+        name: "Collection<E>",
+        type: "Base Interface",
+        desc: "Root interface for single-element collections",
+        methods: [
+          { sig: "add(E e)", desc: "Appends element", comp: "O(1)", ver: "1.2" },
+          { sig: "remove(Object o)", desc: "Removes element", comp: "O(n)", ver: "1.2" },
+          { sig: "contains(Object o)", desc: "Checks existence", comp: "O(n)", ver: "1.2" },
+          { sig: "size()", desc: "Returns count", comp: "O(1)", ver: "1.2" },
+          { sig: "isEmpty()", desc: "Checks if empty", comp: "O(1)", ver: "1.2" },
+          { sig: "clear()", desc: "Removes all elements", comp: "O(n)", ver: "1.2" },
+          { sig: "stream()", desc: "Returns sequential stream", comp: "O(1)", ver: "8" }
+        ],
+        children: [
+          {
+            name: "List<E>",
+            type: "Interface",
+            desc: "Ordered sequence allowing duplicates and positional access",
+            methods: [
+              { sig: "get(int index)", desc: "Gets element at index", comp: "O(1)", ver: "1.2" },
+              { sig: "set(int index, E e)", desc: "Replaces element at index", comp: "O(1)", ver: "1.2" },
+              { sig: "add(int index, E e)", desc: "Inserts at index", comp: "O(n)", ver: "1.2" },
+              { sig: "remove(int index)", desc: "Removes at index", comp: "O(n)", ver: "1.2" },
+              { sig: "sort(Comparator c)", desc: "Sorts list in-place", comp: "O(n log n)", ver: "8" },
+              { sig: "getFirst() / getLast()", desc: "Gets first/last (Java 21)", comp: "O(1)", ver: "21" }
+            ],
+            children: [
+              {
+                name: "ArrayList<E>",
+                type: "Class",
+                desc: "Resizable array implementation, O(1) random access",
+                methods: [
+                  { sig: "ensureCapacity(int min)", desc: "Pre-allocates array size", comp: "O(n)", ver: "1.2" },
+                  { sig: "trimToSize()", desc: "Trims capacity to size", comp: "O(n)", ver: "1.2" }
+                ]
+              },
+              {
+                name: "LinkedList<E>",
+                type: "Class",
+                desc: "Doubly-linked list, implements List & Deque",
+                methods: [
+                  { sig: "addFirst(E e) / addLast(E e)", desc: "Adds at ends", comp: "O(1)", ver: "1.2" },
+                  { sig: "removeFirst() / removeLast()", desc: "Removes from ends", comp: "O(1)", ver: "1.2" }
+                ]
+              },
+              {
+                name: "Vector<E>",
+                type: "Class (Legacy)",
+                desc: "Synchronized resizable array",
+                methods: [
+                  { sig: "addElement(E e)", desc: "Legacy add method", comp: "O(1)", ver: "1.0" }
+                ],
+                children: [
+                  {
+                    name: "Stack<E>",
+                    type: "Class (Legacy)",
+                    desc: "LIFO stack extending Vector",
+                    methods: [
+                      { sig: "push(E item)", desc: "Pushes onto stack", comp: "O(1)", ver: "1.0" },
+                      { sig: "pop()", desc: "Pops from stack", comp: "O(1)", ver: "1.0" },
+                      { sig: "peek()", desc: "Inspects top", comp: "O(1)", ver: "1.0" }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            name: "Set<E>",
+            type: "Interface",
+            desc: "Collection with unique elements (no duplicates)",
+            methods: [
+              { sig: "of(E... elements)", desc: "Creates immutable set", comp: "O(n)", ver: "9" }
+            ],
+            children: [
+              {
+                name: "HashSet<E>",
+                type: "Class",
+                desc: "Backed by HashMap, unordered",
+                methods: []
+              },
+              {
+                name: "LinkedHashSet<E>",
+                type: "Class",
+                desc: "Maintains insertion order via doubly-linked list",
+                methods: []
+              },
+              {
+                name: "NavigableSet<E> / TreeSet<E>",
+                type: "Interface / Class",
+                desc: "Red-Black tree, sorted order with range queries",
+                methods: [
+                  { sig: "first() / last()", desc: "Smallest/largest element", comp: "O(log n)", ver: "1.2" },
+                  { sig: "floor(E e) / ceiling(E e)", desc: "Nearest <= or >= element", comp: "O(log n)", ver: "6" },
+                  { sig: "subSet(E from, E to)", desc: "Range view", comp: "O(log n)", ver: "1.2" }
+                ]
+              }
+            ]
+          },
+          {
+            name: "Queue<E>",
+            type: "Interface",
+            desc: "FIFO collection with special head operations",
+            methods: [
+              { sig: "offer(E e)", desc: "Inserts element", comp: "O(1)", ver: "1.5" },
+              { sig: "poll()", desc: "Retrieves & removes head", comp: "O(1)", ver: "1.5" },
+              { sig: "peek()", desc: "Retrieves head", comp: "O(1)", ver: "1.5" }
+            ],
+            children: [
+              {
+                name: "Deque<E>",
+                type: "Interface",
+                desc: "Double-ended queue (supports stack & queue operations)",
+                methods: [
+                  { sig: "offerFirst(E e) / offerLast(E e)", desc: "Add at ends", comp: "O(1)", ver: "1.6" },
+                  { sig: "pollFirst() / pollLast()", desc: "Remove from ends", comp: "O(1)", ver: "1.6" },
+                  { sig: "push() / pop()", desc: "Stack operations", comp: "O(1)", ver: "1.6" }
+                ],
+                children: [
+                  {
+                    name: "ArrayDeque<E>",
+                    type: "Class",
+                    desc: "Resizable circular array, preferred Stack/Queue",
+                    methods: []
+                  }
+                ]
+              },
+              {
+                name: "PriorityQueue<E>",
+                type: "Class",
+                desc: "Binary min/max heap, priority ordered",
+                methods: [
+                  { sig: "offer(E e)", desc: "Insert with priority", comp: "O(log n)", ver: "1.5" },
+                  { sig: "poll()", desc: "Remove highest priority", comp: "O(log n)", ver: "1.5" }
+                ]
+              },
+              {
+                name: "BlockingQueue<E>",
+                type: "Interface",
+                desc: "Thread-safe queue with blocking put/take",
+                methods: [
+                  { sig: "put(E e)", desc: "Blocks if full", comp: "O(1)", ver: "1.5" },
+                  { sig: "take()", desc: "Blocks if empty", comp: "O(1)", ver: "1.5" }
+                ],
+                children: [
+                  { name: "ArrayBlockingQueue<E>", type: "Class", desc: "Bounded array-based blocking queue", methods: [] },
+                  { name: "LinkedBlockingQueue<E>", type: "Class", desc: "Optionally bounded linked-node blocking queue", methods: [] },
+                  { name: "SynchronousQueue<E>", type: "Class", desc: "Zero-capacity direct handoff queue", methods: [] }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    name: "Map<K,V>",
+    type: "Separate Hierarchy (Key-Value)",
+    desc: "Maps unique keys to values (not part of Collection)",
+    methods: [
+      { sig: "put(K key, V val)", desc: "Inserts or replaces key-value", comp: "O(1)", ver: "1.2" },
+      { sig: "get(Object key)", desc: "Retrieves value by key", comp: "O(1)", ver: "1.2" },
+      { sig: "computeIfAbsent(K, Function)", desc: "Computes value if missing", comp: "O(1)", ver: "8" },
+      { sig: "merge(K, V, BiFunction)", desc: "Merges values", comp: "O(1)", ver: "8" },
+      { sig: "entrySet()", desc: "Returns entry set", comp: "O(1)", ver: "1.2" }
+    ],
+    children: [
+      {
+        name: "HashMap<K,V>",
+        type: "Class",
+        desc: "Hash table with treeify optimization (>8 entries)",
+        methods: []
+      },
+      {
+        name: "LinkedHashMap<K,V>",
+        type: "Class",
+        desc: "Maintains insertion/access order (supports LRU cache)",
+        methods: [
+          { sig: "removeEldestEntry()", desc: "Override for LRU cache bound", comp: "O(1)", ver: "1.4" }
+        ]
+      },
+      {
+        name: "NavigableMap<K,V> / TreeMap<K,V>",
+        type: "Interface / Class",
+        desc: "Red-Black tree, sorted by keys",
+        methods: [
+          { sig: "firstKey() / lastKey()", desc: "Smallest/largest key", comp: "O(log n)", ver: "1.2" },
+          { sig: "floorKey() / ceilingKey()", desc: "Nearest key queries", comp: "O(log n)", ver: "6" }
+        ]
+      },
+      {
+        name: "ConcurrentMap<K,V> / ConcurrentHashMap<K,V>",
+        type: "Interface / Class",
+        desc: "Thread-safe map with lock-free reads & CAS writes",
+        methods: [
+          { sig: "putIfAbsent(K, V)", desc: "Atomic conditional put", comp: "O(1)", ver: "1.5" },
+          { sig: "replace(K, oldVal, newVal)", desc: "Atomic conditional replace", comp: "O(1)", ver: "1.5" }
+        ]
+      }
+    ]
+  }
+];
+
+function renderTree(nodes) {
+  let html = '';
+  nodes.forEach((node, index) => {
+    const hasChildren = node.children && node.children.length > 0;
+    const nodeId = 'node_' + Math.random().toString(36.25).substr(2, 9);
+
+    html += `
+      <li class="${hasChildren ? 'has-children open' : ''}" data-name="${node.name.toLowerCase()}">
+        <div class="tree-node-content">
+          <div class="node-header" onclick="toggleSubtree(this)">
+            ${hasChildren ? '<span class="toggle-btn"></span>' : '<span style="width:24px"></span>'}
+            <div>
+              <span class="node-title">${node.name}</span>
+              <span style="font-size: 12px; color: var(--fg-muted); margin-left: 8px;">[${node.type}]</span>
+              <div class="node-desc">${node.desc}</div>
+            </div>
+          </div>
+          ${node.methods && node.methods.length > 0 ? `
+            <div class="methods-box">
+              ${node.methods.map(m => `
+                <div class="method-chip" data-method="${m.sig.toLowerCase()}">
+                  <div class="method-sig">${m.sig}</div>
+                  <div class="method-details">
+                    <span>${m.desc}</span>
+                    <span><strong class="${getCompClass(m.comp)}">${m.comp}</strong> (J${m.ver})</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+        ${hasChildren ? `<ul>${renderTree(node.children)}</ul>` : ''}
+      </li>
+    `;
+  });
+  return html;
+}
+
+function getCompClass(comp) {
+  if (comp === 'O(1)') return 'o1';
+  if (comp.includes('O(n')) return 'on';
+  if (comp.includes('log')) return 'ologn';
+  return '';
+}
+
+function toggleSubtree(headerEl) {
+  const li = headerEl.closest('li');
+  if (li.classList.contains('has-children')) {
+    li.classList.toggle('open');
+  }
+}
+
+function expandAll() {
+  document.querySelectorAll('.has-children').forEach(el => el.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.has-children').forEach(el => el.classList.remove('open'));
+}
+
+document.getElementById('collectionTree').innerHTML = renderTree(treeData);
+
+// Search functionality
+document.getElementById('searchBox').addEventListener('input', (e) => {
+  const query = e.target.value.toLowerCase();
+
+  if (!query) {
+    document.querySelectorAll('.has-children').forEach(el => el.classList.add('open'));
+    document.querySelectorAll('.method-chip').forEach(el => el.style.display = 'block');
+    document.querySelectorAll('li').forEach(el => el.style.display = 'block');
+    return;
+  }
+
+  document.querySelectorAll('li').forEach(li => {
+    const nodeName = li.querySelector('.node-title').textContent.toLowerCase();
+    const nodeDesc = li.querySelector('.node-desc').textContent.toLowerCase();
+    const methods = Array.from(li.querySelectorAll('.method-chip')).map(m => m.textContent.toLowerCase());
+
+    const matches = nodeName.includes(query) || nodeDesc.includes(query) || methods.some(m => m.includes(query));
+
+    if (matches) {
+      li.style.display = 'block';
+      // Expand parents
+      let parent = li.parentElement.closest('li');
+      while (parent) {
+        parent.classList.add('open');
+        parent.style.display = 'block';
+        parent = parent.parentElement.closest('li');
+      }
+    } else {
+      li.style.display = 'none';
+    }
+  });
+});
+</script>

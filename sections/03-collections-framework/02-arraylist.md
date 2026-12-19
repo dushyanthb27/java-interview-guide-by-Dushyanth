@@ -306,6 +306,89 @@ String[] array = list.toArray(new String[0]);
 // Or Java 11+: String[] array = list.toArray(String[]::new);
 ```
 
+### Java 21 Sequenced Collections (Modern Methods)
+
+Java 21 introduced SequencedCollection with unified methods for first/last element access:
+
+```java
+// Java 21+ SequencedCollection methods
+ArrayList<String> list = new ArrayList<>(List.of("A", "B", "C", "D", "E"));
+
+// First/Last element access - O(1)
+list.getFirst();   // "A" - throws NoSuchElementException if empty
+list.getLast();    // "E" - throws NoSuchElementException if empty
+
+// Add at ends
+list.addFirst("0");    // ["0", "A", "B", "C", "D", "E"]
+list.addLast("F");     // ["0", "A", "B", "C", "D", "E", "F"]
+
+// Remove from ends
+list.removeFirst();    // Returns "0"
+list.removeLast();     // Returns "F"
+
+// Reversed view - O(1) (view, not copy!)
+List<String> reversed = list.reversed();  // ["E", "D", "C", "B", "A"]
+// Changes to reversed reflect in original (view)
+reversed.set(0, "Z");
+System.out.println(list.get(0));  // "Z"
+```
+
+### Modern List Methods (Java 8+)
+
+```java
+List<Integer> numbers = new ArrayList<>(List.of(5, 2, 8, 1, 9, 3, 7, 4, 6));
+
+// sort() - mutates list in-place (replaces Collections.sort())
+numbers.sort(Comparator.naturalOrder());   // [1, 2, 3, 4, 5, 6, 7, 8, 9]
+numbers.sort(Comparator.reverseOrder());   // [9, 8, 7, 6, 5, 4, 3, 2, 1]
+
+// replaceAll() - transform each element
+List<String> names = new ArrayList<>(List.of("alice", "bob", "charlie"));
+names.replaceAll(String::toUpperCase);  // ["ALICE", "BOB", "CHARLIE"]
+
+// removeIf() - remove elements matching predicate
+List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6));
+nums.removeIf(n -> n % 2 == 0);  // [1, 3, 5] - removes even numbers
+
+// Spliterator for parallel iteration
+Spliterator<Integer> spliterator = numbers.spliterator();
+spliterator.tryAdvance(System.out::println);  // Process first element
+spliterator.forEachRemaining(System.out::println);  // Process rest
+```
+
+### Complete Method Reference
+
+| Method | Time | Description |
+|--------|------|-------------|
+| `add(e)` | O(1) amortized | Append to end |
+| `add(index, e)` | O(n) | Insert at position |
+| `get(index)` | O(1) | Random access |
+| `set(index, e)` | O(1) | Replace element |
+| `remove(index)` | O(n) | Remove by index |
+| `remove(e)` | O(n) | Remove by object |
+| `indexOf(e)` | O(n) | Find first index |
+| `lastIndexOf(e)` | O(n) | Find last index |
+| `contains(e)` | O(n) | Contains check |
+| `size()` | O(1) | Element count |
+| `isEmpty()` | O(1) | Empty check |
+| `clear()` | O(n) | Remove all |
+| `addAll(c)` | O(n+m) | Add collection |
+| `retainAll(c)` | O(n*m) | Keep intersection |
+| `removeAll(c)` | O(n*m) | Remove intersection |
+| `subList(from, to)` | O(1) | Range view |
+| `listIterator()` | O(1) | List iterator |
+| `sort(c)` | O(n log n) | Sort in-place |
+| `replaceAll(op)` | O(n) | Transform all |
+| `removeIf(pred)` | O(n) | Conditional remove |
+| `getFirst()` | O(1) | First element* |
+| `getLast()` | O(1) | Last element* |
+| `addFirst(e)` | O(n) | Add to front* |
+| `addLast(e)` | O(1) | Add to end* |
+| `removeFirst()` | O(n) | Remove front* |
+| `removeLast()` | O(1) | Remove end* |
+
+*Java 21 SequencedCollection methods
+
 ### Performance Summary
 
 | Operation | Time Complexity | Notes |
@@ -339,9 +422,3 @@ String[] array = list.toArray(new String[0]);
 ---
 
 [← Previous: Collection Hierarchy](./01-collection-hierarchy.md) · [Next: LinkedList →](./03-linkedlist.md)
-
-
-### ⚠️ Gotchas
-- **Common Misconception**: Ensure you distinguish compile-time behavior from runtime execution in production environments.
-- **Null Safety & Edge Cases**: Watch out for implicit null unboxing and edge boundary conditions when scaling under high concurrency.
-- **Performance Pitfall**: Inappropriate usage of default APIs without profiling can lead to hidden bottlenecks and memory overhead.

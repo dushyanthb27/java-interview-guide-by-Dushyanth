@@ -354,10 +354,4 @@ Deque<String> deque = new ArrayDeque<>(expectedSize);
 
 ---
 
-[Prev: Q9 - ConcurrentHashMap](./q09-concurrenthashmap.md) | [Next: Q11 - Iterator vs ListIterator](./q11-iterator-listiterator.md)
-
-
-### ⚠️ Gotchas
-- **Common Misconception**: Ensure you distinguish compile-time behavior from runtime execution in production environments.
-- **Null Safety & Edge Cases**: Watch out for implicit null unboxing and edge boundary conditions when scaling under high concurrency.
-- **Performance Pitfall**: Inappropriate usage of default APIs without profiling can lead to hidden bottlenecks and memory overhead.
+[← Previous: ConcurrentHashMap](./09-concurrenthashmap.md) · [Next: Iterator vs ListIterator →](./11-iterator-listiterator.md)

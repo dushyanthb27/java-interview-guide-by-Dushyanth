@@ -111,24 +111,24 @@ In addition to the 215 core interview questions, this guide includes comprehensi
 - **Competitive Programming & Algorithm Patterns** - 13 essential patterns (Two Pointers, Sliding Window, Binary Search, BFS/DFS, Backtracking, Dynamic Programming, Monotonic Stack, Union-Find, Topological Sort, Trie, Graph Algorithms, Segment/Fenwick Tree, Bit Manipulation) with frequency heatmaps for Google, Meta, Amazon, Microsoft, Netflix, and Apple.
 
 ### Quick Reference Materials
-- **[Cheat Sheets](./bonus/cheat-sheets/README.md)** - 10 quick reference guides (Collections, Concurrency, Streams, JVM Flags, Testing, Design Patterns)
-- **[Glossary](./bonus/glossary/README.md)** - 600+ Java terminology definitions with examples
-- **[Code Templates](./bonus/code-templates/README.md)** - 13 production-ready code templates (Thread Pool, LRU Cache, Rate Limiter, Design Patterns)
+- **[Cheat Sheets](./bonus/03-cheat-sheets/README.md)** - 10 quick reference guides (Collections, Concurrency, Streams, JVM Flags, Testing, Design Patterns)
+- **[Glossary](./bonus/05-glossary/README.md)** - 600+ Java terminology definitions with examples
+- **[Code Templates](./bonus/04-code-templates/README.md)** - 13 production-ready code templates (Thread Pool, LRU Cache, Rate Limiter, Design Patterns)
 
 ### Learning Resources
-- **[Resources](./bonus/resources/README.md)** - 250+ curated resources (books, courses, tools, communities, blogs)
-- **[Study Plans](./bonus/study-plans/README.md)** - 10 structured study plans (2-week to 12-week, career progression)
+- **[Resources](./bonus/11-resources/README.md)** - 250+ curated resources (books, courses, tools, communities, blogs)
+- **[Study Plans](./bonus/01-study-plans/README.md)** - 10 structured study plans (2-week to 12-week, career progression)
 
 ### Interview Preparation
-- **[Interview Tips](./bonus/interview-tips/README.md)** - 11 interview guides (Technical, Coding, System Design, Behavioral, Time Management)
-- **[Mock Interview Schedule](./bonus/study-plans/mock-interview-schedule.md)** - Structured mock interview practice
+- **[Interview Tips](./bonus/02-interview-tips/README.md)** - 11 interview guides (Technical, Coding, System Design, Behavioral, Time Management)
+- **[Mock Interview Schedule](./bonus/01-study-plans/09-mock-interview-schedule.md)** - Structured mock interview practice
 
 ### Advanced Topics (Senior/Staff Level)
-- **[Advanced Topics](./bonus/advanced-topics/README.md)** - 10 deep dives (Generics, Concurrency, JVM Tuning, Microservices, Security)
-- **[Case Studies](./bonus/case-studies/README.md)** - 10 real-world production scenarios (Migration, Performance, Security, Scaling)
-- **[Architecture Patterns](./bonus/architecture-patterns/README.md)** - 10 architecture patterns (DDD, CQRS, Event Sourcing, Clean Architecture)
-- **[Database Patterns](./bonus/database-patterns/README.md)** - 10 database patterns (Connection Pooling, Transactions, Sharding)
-- **[Testing Strategies](./bonus/testing-strategies/README.md)** - 10 testing strategies (TDD, Mutation Testing, Chaos Engineering, Load Testing)
+- **[Advanced Topics](./bonus/09-advanced-topics/README.md)** - 10 deep dives (Generics, Concurrency, JVM Tuning, Microservices, Security)
+- **[Case Studies](./bonus/10-case-studies/README.md)** - 10 real-world production scenarios (Migration, Performance, Security, Scaling)
+- **[Architecture Patterns](./bonus/07-architecture-patterns/README.md)** - 10 architecture patterns (DDD, CQRS, Event Sourcing, Clean Architecture)
+- **[Database Patterns](./bonus/06-database-patterns/README.md)** - 10 database patterns (Connection Pooling, Transactions, Sharding)
+- **[Testing Strategies](./bonus/08-testing-strategies/README.md)** - 10 testing strategies (TDD, Mutation Testing, Chaos Engineering, Load Testing)
 
 ---
 
