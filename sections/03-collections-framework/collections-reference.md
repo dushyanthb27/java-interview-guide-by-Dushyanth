@@ -41,15 +41,19 @@
 
 ## Collection Interface Tree
 
-<h2 style="font-size: 26px; font-weight: bold; margin-top: 16px;">🌳 1. Iterable&lt;T&gt;</h2>
+<h2 style="font-size: 26px; font-weight: bold; margin-top: 20px; border-bottom: 2px solid #0366d6; padding-bottom: 6px;">🌳 1. Iterable&lt;T&gt;</h2>
 
-<details style="margin-left: 20px; border-left: 3px solid #0366d6; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Root Interface (Enables for-each loops)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #0366d6; padding-left: 16px; margin-top: 12px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(3, 102, 214, 0.08); border-radius: 4px; padding-left: 8px;">📂 Root Interface (Enables for-each loops)</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #58a6ff; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Iterable Methods</summary>
+<div style="margin-top: 12px; padding-left: 8px;">
+
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(88, 166, 255, 0.08); border-radius: 4px; padding-left: 8px;">📋 Iterable Methods</summary>
+
+<div style="margin-top: 8px;">
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -57,19 +61,25 @@
 | `forEach(Consumer action)` | Performs action for each element | O(n) | 8 |
 | `spliterator()` | Creates Spliterator for parallel processing | O(1) | 8 |
 
+</div>
 </details>
 
----
+</div>
+</details>
 
-<h3 style="font-size: 22px; font-weight: bold; margin-top: 20px;">📦 1.1 Collection&lt;E&gt; extends Iterable&lt;T&gt;</h3>
+<h3 style="font-size: 22px; font-weight: bold; margin-top: 24px; border-bottom: 2px solid #28a745; padding-bottom: 6px;">📦 1.1 Collection&lt;E&gt; extends Iterable&lt;T&gt;</h3>
 
-<details style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Base Interface for Single-Element Collections</summary>
+<div style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; margin-top: 12px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(40, 167, 69, 0.08); border-radius: 4px; padding-left: 8px;">📂 Base Interface for Single-Element Collections</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #85e89d; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Collection Methods</summary>
+<div style="margin-top: 12px; padding-left: 8px;">
+
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(133, 232, 157, 0.08); border-radius: 4px; padding-left: 8px;">📋 Collection Methods</summary>
+
+<div style="margin-top: 8px;">
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -103,21 +113,24 @@
 | `toArray()` | Converts to Object array | O(n) | 1.2 |
 | `toArray(T[] a)` | Converts to typed array | O(n) | 1.2 |
 
+</div>
 </details>
 
----
+<h4 style="font-size: 20px; font-weight: bold; margin-top: 24px; border-bottom: 1px solid #f9826c; padding-bottom: 4px;">Sub-interfaces of Collection&lt;E&gt;</h4>
 
-<h4 style="font-size: 20px; font-weight: bold; margin-top: 16px;">Sub-interfaces of Collection&lt;E&gt;</h4>
+<h4 style="font-size: 18px; font-weight: bold; margin-top: 16px;">🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;</h4>
 
-<h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;</h4>
+<div style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 12px;">
 
-<details style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Ordered Sequence with Positional Access</summary>
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(249, 130, 108, 0.08); border-radius: 4px; padding-left: 8px;">📂 Ordered Sequence with Positional Access</summary>
 
-<div style="margin-top: 12px;">
+<div style="margin-top: 12px; padding-left: 8px;">
 
-<details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">List Methods</summary>
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(255, 162, 156, 0.08); border-radius: 4px; padding-left: 8px;">📋 List Methods</summary>
+
+<div style="margin-top: 8px;">
 
 #### Positional Access
 | Method | Description | Complexity | Since |
@@ -163,18 +176,23 @@
 | `List.of(E...)` | Creates immutable list | O(n) | 9 |
 | `List.copyOf(Collection)` | Immutable copy | O(n) | 10 |
 
+</div>
 </details>
 
-<h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">List Implementations</h5>
+<h5 style="font-size: 16px; font-weight: bold; margin-top: 16px;">List Implementations</h5>
 
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 10px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 10px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(219, 109, 40, 0.08); border-radius: 4px; padding-left: 8px;">📂 Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
 
 - **🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayList-Specific Methods & Info</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(227, 98, 9, 0.08); border-radius: 4px; padding-left: 8px;">ArrayList-Specific Methods & Info</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
@@ -187,11 +205,15 @@
   - ❌ **Slow insertion/deletion**: O(n) for `add(0, element)` or `remove(0)`
   - 📊 **Growth strategy**: 1.5x capacity increase when full
   - 💾 **Memory**: Compact, only stores references + unused capacity
+
+  </div>
   </details>
 
 - **🔹 LinkedList&lt;E&gt;** *(Doubly-linked list - O(1) operations at both ends)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedList-Specific Methods & Info</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(227, 98, 9, 0.08); border-radius: 4px; padding-left: 8px;">LinkedList-Specific Methods & Info</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
@@ -210,26 +232,36 @@
   - ❌ **High memory overhead**: ~40 bytes per Node (vs 4-8 for ArrayList)
   - ❌ **Poor cache locality**: Scattered memory layout
   - 💡 **Use case**: Rare! Prefer `ArrayDeque` for queue/stack operations
+
+  </div>
   </details>
 
 - **🔹 Vector&lt;E&gt;** *(Legacy Synchronized Resizable Array)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Vector-Specific Methods & Info</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(227, 98, 9, 0.08); border-radius: 4px; padding-left: 8px;">Vector-Specific Methods & Info</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
   | `addElement(E e)` | Legacy add method | O(1) | 1.0 |
+
+  </div>
   </details>
 
 - **🔹 Stack&lt;E&gt;** *(Legacy LIFO Stack extending Vector)*
-  <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Stack-Specific Methods & Info</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(227, 98, 9, 0.08); border-radius: 4px; padding-left: 8px;">Stack-Specific Methods & Info</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
   | `push(E item)` | Pushes onto stack | O(1) | 1.0 |
   | `pop()` | Pops from stack | O(1) | 1.0 |
   | `peek()` | Inspects top | O(1) | 1.0 |
+
+  </div>
   </details>
 
 </div>
@@ -238,15 +270,22 @@
 </div>
 </details>
 
-<h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;</h4>
+</div>
+</details>
 
-<details style="margin-left: 20px; border-left: 3px solid #6f42c1; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Collection with Unique Elements (No Duplicates)</summary>
+<h4 style="font-size: 18px; font-weight: bold; margin-top: 20px;">🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;</h4>
 
-<div style="margin-top: 12px;">
+<div style="margin-left: 20px; border-left: 3px solid #6f42c1; padding-left: 16px; margin-top: 12px;">
 
-<details style="margin-left: 20px; border-left: 3px solid #a371f7; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Set Methods</summary>
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(111, 66, 193, 0.08); border-radius: 4px; padding-left: 8px;">Collection with Unique Elements (No Duplicates)</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
+
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(163, 113, 247, 0.08); border-radius: 4px; padding-left: 8px;">Set Methods</summary>
+
+<div style="margin-top: 8px;">
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -254,18 +293,24 @@
 | `Set.copyOf(Collection)` | Immutable copy | O(n) | 10 |
 
 **Contract**: No duplicate elements allowed (based on `equals()`)
+
+</div>
 </details>
 
-<h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Set Implementations</h5>
+<h5 style="font-size: 16px; font-weight: bold; margin-top: 16px;">Set Implementations</h5>
 
-<details style="margin-left: 20px; border-left: 3px solid #5a32a3; padding-left: 16px; margin-top: 10px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #5a32a3; padding-left: 16px; margin-top: 10px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(90, 50, 163, 0.08); border-radius: 4px; padding-left: 8px;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
 
 - **🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashSet Characteristics</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(138, 99, 210, 0.08); border-radius: 4px; padding-left: 8px;">HashSet Characteristics</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Operation | Complexity | Notes |
   |-----------|------------|-------|
@@ -273,11 +318,15 @@
   | `remove(Object o)` | O(1) avg | |
   | `contains(Object o)` | O(1) avg | |
   | Iteration | O(capacity + n) | Iterates over entire hash table |
+
+  </div>
   </details>
 
 - **🔹 LinkedHashSet&lt;E&gt;** *(Maintains insertion order via doubly-linked list)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashSet Characteristics</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(138, 99, 210, 0.08); border-radius: 4px; padding-left: 8px;">LinkedHashSet Characteristics</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Operation | Complexity | Notes |
   |-----------|------------|-------|
@@ -285,11 +334,15 @@
   | `remove(Object o)` | O(1) | |
   | `contains(Object o)` | O(1) | |
   | Iteration | O(n) | Predictable insertion order |
+
+  </div>
   </details>
 
 - **🌲 TreeSet&lt;E&gt; implements NavigableSet&lt;E&gt;** *(Red-Black tree - sorted order)*
-  <details style="margin-left: 20px; border-left: 3px solid #8a63d2; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeSet & NavigableSet Methods</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(138, 99, 210, 0.08); border-radius: 4px; padding-left: 8px;">TreeSet & NavigableSet Methods</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
@@ -297,6 +350,8 @@
   | `lower(E)` / `higher(E)` | Greatest < e / Smallest > e | O(log n) | 6 |
   | `floor(E)` / `ceiling(E)` | Greatest <= e / Smallest >= e | O(log n) | 6 |
   | `subSet(E, E)` | Range view | O(log n) | 1.2 |
+
+  </div>
   </details>
 
 </div>
@@ -305,15 +360,22 @@
 </div>
 </details>
 
-<h4 style="font-size: 18px; font-weight: bold; margin-top: 14px;">🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;</h4>
+</div>
+</details>
 
-<details style="margin-left: 20px; border-left: 3px solid #005cc5; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">FIFO Collection & Double-Ended Queue</summary>
+<h4 style="font-size: 18px; font-weight: bold; margin-top: 20px;">🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;</h4>
 
-<div style="margin-top: 12px;">
+<div style="margin-left: 20px; border-left: 3px solid #005cc5; padding-left: 16px; margin-top: 12px;">
 
-<details style="margin-left: 20px; border-left: 3px solid #2188ff; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Queue & Deque Methods</summary>
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(0, 92, 197, 0.08); border-radius: 4px; padding-left: 8px;">FIFO Collection & Double-Ended Queue</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
+
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(33, 136, 255, 0.08); border-radius: 4px; padding-left: 8px;">Queue & Deque Methods</summary>
+
+<div style="margin-top: 8px;">
 
 #### Queue Operations
 | Throws Exception | Returns Special Value | Description | Complexity |
@@ -328,37 +390,50 @@
 | `offerFirst(E e) / offerLast(E e)` | Add at ends | O(1) | 1.6 |
 | `pollFirst() / pollLast()` | Remove from ends | O(1) | 1.6 |
 | `push(E e) / pop()` | Stack operations | O(1) | 1.6 |
+
+</div>
 </details>
 
-<h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Queue Implementations</h5>
+<h5 style="font-size: 16px; font-weight: bold; margin-top: 16px;">Queue Implementations</h5>
 
-<details style="margin-left: 20px; border-left: 3px solid #032f62; padding-left: 16px; margin-top: 10px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #032f62; padding-left: 16px; margin-top: 10px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(3, 47, 98, 0.08); border-radius: 4px; padding-left: 8px;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
 
 - **🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(31, 111, 235, 0.08); border-radius: 4px; padding-left: 8px;">ArrayDeque Characteristics</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
   - ✅ Faster than LinkedList (better cache locality)
   - ✅ Preferred for Stack/Queue
   - ❌ No null elements allowed
+  </div>
   </details>
 
 - **🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(31, 111, 235, 0.08); border-radius: 4px; padding-left: 8px;">PriorityQueue Methods</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
   | `offer(E e)` | Insert with priority | O(log n) | 1.5 |
   | `poll()` | Remove min/max element | O(log n) | 1.5 |
   | `peek()` | View min/max element | O(1) | 1.5 |
+
+  </div>
   </details>
 
 - **🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*
-  <details style="margin-left: 20px; border-left: 3px solid #1f6feb; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(31, 111, 235, 0.08); border-radius: 4px; padding-left: 8px;">BlockingQueue Methods & Implementations</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
@@ -366,7 +441,15 @@
   | `take()` | Blocks if empty | O(1) | 1.5 |
 
   **Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
+
+  </div>
   </details>
+
+</div>
+</details>
+
+</div>
+</details>
 
 </div>
 </details>
@@ -384,15 +467,19 @@
 
 ## Map Interface Tree
 
-<h2 style="font-size: 26px; font-weight: bold; margin-top: 16px;">🗺️ 2. Map&lt;K,V&gt;</h2>
+<h2 style="font-size: 26px; font-weight: bold; margin-top: 20px; border-bottom: 2px solid #e36209; padding-bottom: 6px;">🗺️ 2. Map&lt;K,V&gt;</h2>
 
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 12px; font-size: 16px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Separate Hierarchy (Key-Value Pairs)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 12px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(227, 98, 9, 0.08); border-radius: 4px; padding-left: 8px;">Separate Hierarchy (Key-Value Pairs)</summary>
 
-<details style="margin-left: 20px; border-left: 3px solid #f66a0a; padding-left: 16px; margin-top: 10px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Map Methods</summary>
+<div style="margin-top: 12px; padding-left: 8px;">
+
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(246, 106, 10, 0.08); border-radius: 4px; padding-left: 8px;">Map Methods</summary>
+
+<div style="margin-top: 8px;">
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -410,49 +497,73 @@
 | `putIfAbsent(K, V)` | Puts only if key absent | O(1) | 8 |
 | `computeIfAbsent(K, Function)` | Computes value if absent | O(1) | 8 |
 | `merge(K, V, BiFunction)` | Merges values | O(1) | 8 |
+
+</div>
 </details>
 
-<h5 style="font-size: 16px; font-weight: bold; margin-top: 14px;">Map Implementations</h5>
+<h5 style="font-size: 16px; font-weight: bold; margin-top: 16px;">Map Implementations</h5>
 
-<details style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 10px; font-size: 16px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
+<div style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 10px;">
 
-<div style="margin-top: 12px;">
+<details style="margin-top: 10px; font-size: 16px;">
+<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0; background: rgba(176, 136, 0, 0.08); border-radius: 4px; padding-left: 8px;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
+
+<div style="margin-top: 12px; padding-left: 8px;">
 
 - **🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(255, 211, 61, 0.08); border-radius: 4px; padding-left: 8px;">HashMap Internals & Characteristics</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
   - Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
   - Allows one null key and multiple null values
   - Load factor: 0.75 (resizes when 75% full)
+  </div>
   </details>
 
 - **🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(255, 211, 61, 0.08); border-radius: 4px; padding-left: 8px;">LinkedHashMap & LRU Cache</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
   - Supports access-order mode for LRU cache (`removeEldestEntry()`)
+  </div>
   </details>
 
 - **🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(255, 211, 61, 0.08); border-radius: 4px; padding-left: 8px;">TreeMap Methods</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
   | `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
   | `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
   | `subMap(K, K)` | Range view | O(log n) | 1.2 |
+
+  </div>
   </details>
 
 - **🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 8px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+  <details style="margin-top: 8px; font-size: 15px;">
+  <summary style="font-weight: bold; cursor: pointer; padding: 4px 0; background: rgba(255, 211, 61, 0.08); border-radius: 4px; padding-left: 8px;">ConcurrentHashMap Methods</summary>
+
+  <div style="margin-top: 8px; padding-left: 8px;">
 
   | Method | Description | Complexity | Since |
   |--------|-------------|------------|-------|
   | `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
   | `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
+
+  </div>
   </details>
+
+</div>
+</details>
+
+</div>
+</details>
 
 </div>
 </details>
