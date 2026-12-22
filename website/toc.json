@@ -1,0 +1,1446 @@
+[
+  {
+    "section_num": "01",
+    "section_id": "01-java-fundamentals",
+    "title": "Java Fundamentals",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Java vs Other Languages",
+        "filename": "01-java-vs-other-languages",
+        "path": "01-java-fundamentals/01-java-vs-other-languages"
+      },
+      {
+        "num": "02",
+        "title": "JVM, JRE, and JDK",
+        "filename": "02-jvm-jre-jdk",
+        "path": "01-java-fundamentals/02-jvm-jre-jdk"
+      },
+      {
+        "num": "03",
+        "title": "Data Types and Primitives",
+        "filename": "03-data-types-primitives",
+        "path": "01-java-fundamentals/03-data-types-primitives"
+      },
+      {
+        "num": "04",
+        "title": "Operators and Expressions",
+        "filename": "04-operators-and-expressions",
+        "path": "01-java-fundamentals/04-operators-and-expressions"
+      },
+      {
+        "num": "05",
+        "title": "Control Flow Statements",
+        "filename": "05-control-flow-statements",
+        "path": "01-java-fundamentals/05-control-flow-statements"
+      },
+      {
+        "num": "06",
+        "title": "Arrays in Java",
+        "filename": "06-arrays-in-java",
+        "path": "01-java-fundamentals/06-arrays-in-java"
+      },
+      {
+        "num": "07",
+        "title": "Strings and String Pool",
+        "filename": "07-strings-and-string-pool",
+        "path": "01-java-fundamentals/07-strings-and-string-pool"
+      },
+      {
+        "num": "08",
+        "title": "Methods and Parameter Passing",
+        "filename": "08-methods-and-parameter-passing",
+        "path": "01-java-fundamentals/08-methods-and-parameter-passing"
+      },
+      {
+        "num": "09",
+        "title": "Packages and Access Modifiers",
+        "filename": "09-packages-and-access-modifiers",
+        "path": "01-java-fundamentals/09-packages-and-access-modifiers"
+      },
+      {
+        "num": "10",
+        "title": "Static vs Instance",
+        "filename": "10-static-vs-instance",
+        "path": "01-java-fundamentals/10-static-vs-instance"
+      },
+      {
+        "num": "11",
+        "title": "Final Keyword",
+        "filename": "11-final-keyword",
+        "path": "01-java-fundamentals/11-final-keyword"
+      },
+      {
+        "num": "12",
+        "title": "Enums in Java",
+        "filename": "12-enums-in-java",
+        "path": "01-java-fundamentals/12-enums-in-java"
+      },
+      {
+        "num": "13",
+        "title": "Annotations",
+        "filename": "13-annotations",
+        "path": "01-java-fundamentals/13-annotations"
+      },
+      {
+        "num": "14",
+        "title": "Records in Java 14+",
+        "filename": "14-records-java14",
+        "path": "01-java-fundamentals/14-records-java14"
+      },
+      {
+        "num": "15",
+        "title": "Sealed Classes in Java 15+",
+        "filename": "15-sealed-classes-java15",
+        "path": "01-java-fundamentals/15-sealed-classes-java15"
+      }
+    ]
+  },
+  {
+    "section_num": "02",
+    "section_id": "02-oop-concepts",
+    "title": "02 \u2014 Object-Oriented Programming",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Classes and Objects",
+        "filename": "01-classes-and-objects",
+        "path": "02-oop-concepts/01-classes-and-objects"
+      },
+      {
+        "num": "02",
+        "title": "Constructors",
+        "filename": "02-constructors",
+        "path": "02-oop-concepts/02-constructors"
+      },
+      {
+        "num": "03",
+        "title": "Inheritance",
+        "filename": "03-inheritance",
+        "path": "02-oop-concepts/03-inheritance"
+      },
+      {
+        "num": "04",
+        "title": "Polymorphism",
+        "filename": "04-polymorphism",
+        "path": "02-oop-concepts/04-polymorphism"
+      },
+      {
+        "num": "05",
+        "title": "Encapsulation",
+        "filename": "05-encapsulation",
+        "path": "02-oop-concepts/05-encapsulation"
+      },
+      {
+        "num": "06",
+        "title": "Abstraction",
+        "filename": "06-abstraction",
+        "path": "02-oop-concepts/06-abstraction"
+      },
+      {
+        "num": "07",
+        "title": "Interfaces vs Abstract Classes",
+        "filename": "07-interfaces-vs-abstract-classes",
+        "path": "02-oop-concepts/07-interfaces-vs-abstract-classes"
+      },
+      {
+        "num": "08",
+        "title": "Method Overloading",
+        "filename": "08-method-overloading",
+        "path": "02-oop-concepts/08-method-overloading"
+      },
+      {
+        "num": "09",
+        "title": "Method Overriding",
+        "filename": "09-method-overriding",
+        "path": "02-oop-concepts/09-method-overriding"
+      },
+      {
+        "num": "10",
+        "title": "Super Keyword",
+        "filename": "10-super-keyword",
+        "path": "02-oop-concepts/10-super-keyword"
+      },
+      {
+        "num": "11",
+        "title": "This Keyword",
+        "filename": "11-this-keyword",
+        "path": "02-oop-concepts/11-this-keyword"
+      },
+      {
+        "num": "12",
+        "title": "Object Composition",
+        "filename": "12-object-composition",
+        "path": "02-oop-concepts/12-object-composition"
+      },
+      {
+        "num": "13",
+        "title": "Inner Classes",
+        "filename": "13-inner-classes",
+        "path": "02-oop-concepts/13-inner-classes"
+      },
+      {
+        "num": "14",
+        "title": "Lambdas and OOP",
+        "filename": "14-lambdas-and-oop",
+        "path": "02-oop-concepts/14-lambdas-and-oop"
+      },
+      {
+        "num": "15",
+        "title": "Functional Interfaces",
+        "filename": "15-functional-interfaces",
+        "path": "02-oop-concepts/15-functional-interfaces"
+      },
+      {
+        "num": "16",
+        "title": "Default Methods in Interfaces",
+        "filename": "16-default-methods-interfaces",
+        "path": "02-oop-concepts/16-default-methods-interfaces"
+      },
+      {
+        "num": "17",
+        "title": "Static and Private Methods in Interfaces",
+        "filename": "17-static-private-methods-interfaces",
+        "path": "02-oop-concepts/17-static-private-methods-interfaces"
+      },
+      {
+        "num": "18",
+        "title": "Diamond Problem",
+        "filename": "18-diamond-problem",
+        "path": "02-oop-concepts/18-diamond-problem"
+      }
+    ]
+  },
+  {
+    "section_num": "03",
+    "section_id": "03-collections-framework",
+    "title": "Collections Framework",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Collection Hierarchy",
+        "filename": "01-collection-hierarchy",
+        "path": "03-collections-framework/01-collection-hierarchy"
+      },
+      {
+        "num": "02",
+        "title": "ArrayList Internals",
+        "filename": "02-arraylist",
+        "path": "03-collections-framework/02-arraylist"
+      },
+      {
+        "num": "03",
+        "title": "LinkedList Internals",
+        "filename": "03-linkedlist",
+        "path": "03-collections-framework/03-linkedlist"
+      },
+      {
+        "num": "04",
+        "title": "Vector and Stack",
+        "filename": "04-vector-stack",
+        "path": "03-collections-framework/04-vector-stack"
+      },
+      {
+        "num": "05",
+        "title": "HashSet Internals",
+        "filename": "05-hashset",
+        "path": "03-collections-framework/05-hashset"
+      },
+      {
+        "num": "06",
+        "title": "LinkedHashSet and TreeSet",
+        "filename": "06-linkedhashset-treeset",
+        "path": "03-collections-framework/06-linkedhashset-treeset"
+      },
+      {
+        "num": "07",
+        "title": "HashMap Internals",
+        "filename": "07-hashmap-internals",
+        "path": "03-collections-framework/07-hashmap-internals"
+      },
+      {
+        "num": "08",
+        "title": "LinkedHashMap and TreeMap",
+        "filename": "08-linkedhashmap-treemap",
+        "path": "03-collections-framework/08-linkedhashmap-treemap"
+      },
+      {
+        "num": "09",
+        "title": "Q9: How Does ConcurrentHashMap Work? (Deep Dive)",
+        "filename": "09-concurrenthashmap",
+        "path": "03-collections-framework/09-concurrenthashmap"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Explain Queue and Deque Implementations",
+        "filename": "10-queue-deque",
+        "path": "03-collections-framework/10-queue-deque"
+      },
+      {
+        "num": "11",
+        "title": "Q11: Iterator vs ListIterator",
+        "filename": "11-iterator-listiterator",
+        "path": "03-collections-framework/11-iterator-listiterator"
+      },
+      {
+        "num": "12",
+        "title": "Q12: What is Fail-Fast vs Fail-Safe Behavior?",
+        "filename": "12-fail-fast-fail-safe",
+        "path": "03-collections-framework/12-fail-fast-fail-safe"
+      },
+      {
+        "num": "13",
+        "title": "Q13: Comparable vs Comparator",
+        "filename": "13-comparable-comparator",
+        "path": "03-collections-framework/13-comparable-comparator"
+      },
+      {
+        "num": "14",
+        "title": "Collections Utility",
+        "filename": "14-collections-utility",
+        "path": "03-collections-framework/14-collections-utility"
+      },
+      {
+        "num": "15",
+        "title": "Q15: Streams API with Collections",
+        "filename": "15-streams-api-collections",
+        "path": "03-collections-framework/15-streams-api-collections"
+      },
+      {
+        "num": "16",
+        "title": "Q16: Optional Handling and Best Practices",
+        "filename": "16-optional-handling",
+        "path": "03-collections-framework/16-optional-handling"
+      },
+      {
+        "num": "17",
+        "title": "Q17: Immutable Collections in Java",
+        "filename": "17-immutable-collections",
+        "path": "03-collections-framework/17-immutable-collections"
+      },
+      {
+        "num": "18",
+        "title": "Q18: Collection Performance Comparison",
+        "filename": "18-collection-performance",
+        "path": "03-collections-framework/18-collection-performance"
+      },
+      {
+        "num": "19",
+        "title": "Q19: Thread-Safe Collection Options",
+        "filename": "19-thread-safe-collections",
+        "path": "03-collections-framework/19-thread-safe-collections"
+      },
+      {
+        "num": "20",
+        "title": "Q20: How to Implement a Custom Collection?",
+        "filename": "20-custom-collections",
+        "path": "03-collections-framework/20-custom-collections"
+      },
+      {
+        "num": "00",
+        "title": "Java Collections Framework - Complete Method Reference",
+        "filename": "collections-reference",
+        "path": "03-collections-framework/collections-reference"
+      }
+    ]
+  },
+  {
+    "section_num": "04",
+    "section_id": "04-multithreading-concurrency",
+    "title": "Multithreading & Concurrency",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: What is a Thread and Why Do We Need Multithreading?",
+        "filename": "01-thread-basics",
+        "path": "04-multithreading-concurrency/01-thread-basics"
+      },
+      {
+        "num": "02",
+        "title": "Q2: Explain the Thread Lifecycle and States",
+        "filename": "02-thread-lifecycle",
+        "path": "04-multithreading-concurrency/02-thread-lifecycle"
+      },
+      {
+        "num": "03",
+        "title": "Q3: What Are the Different Ways to Create Threads?",
+        "filename": "03-creating-threads",
+        "path": "04-multithreading-concurrency/03-creating-threads"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Runnable vs Callable - What's the Difference?",
+        "filename": "04-runnable-vs-callable",
+        "path": "04-multithreading-concurrency/04-runnable-vs-callable"
+      },
+      {
+        "num": "05",
+        "title": "Q5: How Do Thread Pools Work?",
+        "filename": "05-thread-pools",
+        "path": "04-multithreading-concurrency/05-thread-pools"
+      },
+      {
+        "num": "06",
+        "title": "Q6: Explain the Executor Framework",
+        "filename": "06-executor-framework",
+        "path": "04-multithreading-concurrency/06-executor-framework"
+      },
+      {
+        "num": "07",
+        "title": "Q7: How Does the Synchronized Keyword Work?",
+        "filename": "07-synchronized-keyword",
+        "path": "04-multithreading-concurrency/07-synchronized-keyword"
+      },
+      {
+        "num": "08",
+        "title": "Q8: What is the Volatile Keyword?",
+        "filename": "08-volatile-keyword",
+        "path": "04-multithreading-concurrency/08-volatile-keyword"
+      },
+      {
+        "num": "09",
+        "title": "Q9: How Do Atomic Classes Work?",
+        "filename": "09-atomic-classes",
+        "path": "04-multithreading-concurrency/09-atomic-classes"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Explain ReentrantLock and Its Advantages",
+        "filename": "10-reentrant-lock",
+        "path": "04-multithreading-concurrency/10-reentrant-lock"
+      },
+      {
+        "num": "11",
+        "title": "Q11: How Does ReadWriteLock Work?",
+        "filename": "11-readwrite-lock",
+        "path": "04-multithreading-concurrency/11-readwrite-lock"
+      },
+      {
+        "num": "12",
+        "title": "Q12: What Are Condition Variables?",
+        "filename": "12-condition-variables",
+        "path": "04-multithreading-concurrency/12-condition-variables"
+      },
+      {
+        "num": "13",
+        "title": "Q13: What is Deadlock and How to Prevent It?",
+        "filename": "13-deadlock",
+        "path": "04-multithreading-concurrency/13-deadlock"
+      },
+      {
+        "num": "14",
+        "title": "Q14: How Does Thread Communication Work (wait/notify)?",
+        "filename": "14-thread-communication",
+        "path": "04-multithreading-concurrency/14-thread-communication"
+      },
+      {
+        "num": "15",
+        "title": "Q15: Explain CompletableFuture in Depth",
+        "filename": "15-completable-future",
+        "path": "04-multithreading-concurrency/15-completable-future"
+      },
+      {
+        "num": "16",
+        "title": "Q16: When Should You Use Parallel Streams?",
+        "filename": "16-parallel-streams",
+        "path": "04-multithreading-concurrency/16-parallel-streams"
+      },
+      {
+        "num": "17",
+        "title": "Q17: What Concurrent Collections Are Available?",
+        "filename": "17-concurrent-collections",
+        "path": "04-multithreading-concurrency/17-concurrent-collections"
+      },
+      {
+        "num": "18",
+        "title": "Q18: How Does the Fork/Join Framework Work?",
+        "filename": "18-fork-join-framework",
+        "path": "04-multithreading-concurrency/18-fork-join-framework"
+      },
+      {
+        "num": "19",
+        "title": "Q19: What is ThreadLocal and When to Use It?",
+        "filename": "19-thread-local",
+        "path": "04-multithreading-concurrency/19-thread-local"
+      },
+      {
+        "num": "20",
+        "title": "Q20: What Are Common Thread Safety Patterns?",
+        "filename": "20-thread-safety-patterns",
+        "path": "04-multithreading-concurrency/20-thread-safety-patterns"
+      },
+      {
+        "num": "21",
+        "title": "Q21: Explain Semaphore and CountDownLatch",
+        "filename": "21-semaphore-countdownlatch",
+        "path": "04-multithreading-concurrency/21-semaphore-countdownlatch"
+      },
+      {
+        "num": "22",
+        "title": "Q22: CyclicBarrier vs Phaser",
+        "filename": "22-cyclic-barrier-phaser",
+        "path": "04-multithreading-concurrency/22-cyclic-barrier-phaser"
+      },
+      {
+        "num": "23",
+        "title": "Q23: What Are Virtual Threads (Project Loom)?",
+        "filename": "23-virtual-threads",
+        "path": "04-multithreading-concurrency/23-virtual-threads"
+      }
+    ]
+  },
+  {
+    "section_num": "05",
+    "section_id": "05-exception-handling",
+    "title": "Exception Handling",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1 \ud83d\udfe2 What Is the Java Exception Hierarchy?",
+        "filename": "01-exception-hierarchy",
+        "path": "05-exception-handling/01-exception-hierarchy"
+      },
+      {
+        "num": "02",
+        "title": "Q2 \ud83d\udfe2 What's the Difference Between Checked and Unchecked Exceptions?",
+        "filename": "02-checked-vs-unchecked",
+        "path": "05-exception-handling/02-checked-vs-unchecked"
+      },
+      {
+        "num": "03",
+        "title": "Q3 \ud83d\udfe2 How Does Try-Catch-Finally Work?",
+        "filename": "03-try-catch-finally",
+        "path": "05-exception-handling/03-try-catch-finally"
+      },
+      {
+        "num": "04",
+        "title": "Q4 \ud83d\udfe1 What Is Try-With-Resources?",
+        "filename": "04-try-with-resources",
+        "path": "05-exception-handling/04-try-with-resources"
+      },
+      {
+        "num": "05",
+        "title": "Q5 \ud83d\udfe1 How to Create Custom Exceptions?",
+        "filename": "05-custom-exceptions",
+        "path": "05-exception-handling/05-custom-exceptions"
+      },
+      {
+        "num": "06",
+        "title": "Q6 \ud83d\udfe0 What Are Exception Handling Best Practices?",
+        "filename": "06-exception-best-practices",
+        "path": "05-exception-handling/06-exception-best-practices"
+      },
+      {
+        "num": "07",
+        "title": "Q7 \ud83d\udfe1 Error vs Exception \u2014 What's the Difference?",
+        "filename": "07-error-vs-exception",
+        "path": "05-exception-handling/07-error-vs-exception"
+      },
+      {
+        "num": "08",
+        "title": "Q8 \ud83d\udfe1 What Is Exception Chaining?",
+        "filename": "08-exception-chaining",
+        "path": "05-exception-handling/08-exception-chaining"
+      },
+      {
+        "num": "09",
+        "title": "Q9: What Are Suppressed Exceptions?",
+        "filename": "09-suppressed-exceptions",
+        "path": "05-exception-handling/09-suppressed-exceptions"
+      },
+      {
+        "num": "10",
+        "title": "Q10: How to Handle Exceptions in Streams?",
+        "filename": "10-exceptions-in-streams",
+        "path": "05-exception-handling/10-exceptions-in-streams"
+      },
+      {
+        "num": "11",
+        "title": "Q11: What Is the Performance Impact of Exceptions?",
+        "filename": "11-exception-performance",
+        "path": "05-exception-handling/11-exception-performance"
+      },
+      {
+        "num": "12",
+        "title": "Q12: Multi-Catch and Rethrowing Exceptions",
+        "filename": "12-multi-catch-rethrowing",
+        "path": "05-exception-handling/12-multi-catch-rethrowing"
+      }
+    ]
+  },
+  {
+    "section_num": "06",
+    "section_id": "06-java8-plus-features",
+    "title": "Java 8+ Features",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: How Do Lambda Expressions Work?",
+        "filename": "01-lambda-expressions",
+        "path": "06-java8-plus-features/01-lambda-expressions"
+      },
+      {
+        "num": "02",
+        "title": "Q2: What Are Method References?",
+        "filename": "02-method-references",
+        "path": "06-java8-plus-features/02-method-references"
+      },
+      {
+        "num": "03",
+        "title": "Q3: Deep Dive into Functional Interfaces",
+        "filename": "03-functional-interfaces-detail",
+        "path": "06-java8-plus-features/03-functional-interfaces-detail"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Explain Stream API Operations",
+        "filename": "04-stream-api-operations",
+        "path": "06-java8-plus-features/04-stream-api-operations"
+      },
+      {
+        "num": "05",
+        "title": "Q5: How Do Stream Collectors Work?",
+        "filename": "05-stream-collectors",
+        "path": "06-java8-plus-features/05-stream-collectors"
+      },
+      {
+        "num": "06",
+        "title": "Q6: How to Use Optional API Effectively?",
+        "filename": "06-optional-api",
+        "path": "06-java8-plus-features/06-optional-api"
+      },
+      {
+        "num": "07",
+        "title": "Q7: What's New in the Date/Time API?",
+        "filename": "07-date-time-api",
+        "path": "06-java8-plus-features/07-date-time-api"
+      },
+      {
+        "num": "08",
+        "title": "Q8: How Do Default Methods Enable Interface Evolution?",
+        "filename": "08-default-methods",
+        "path": "06-java8-plus-features/08-default-methods"
+      },
+      {
+        "num": "09",
+        "title": "Q9: Static Methods in Interfaces",
+        "filename": "09-static-interface-methods",
+        "path": "06-java8-plus-features/09-static-interface-methods"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Private Methods in Interfaces (Java 9)",
+        "filename": "10-private-interface-methods",
+        "path": "06-java8-plus-features/10-private-interface-methods"
+      },
+      {
+        "num": "11",
+        "title": "Q11: CompletableFuture Advanced Patterns",
+        "filename": "11-completable-future-detail",
+        "path": "06-java8-plus-features/11-completable-future-detail"
+      },
+      {
+        "num": "12",
+        "title": "Q12: Repeating and Type Annotations",
+        "filename": "12-repeating-annotations",
+        "path": "06-java8-plus-features/12-repeating-annotations"
+      },
+      {
+        "num": "13",
+        "title": "Q13: Local Variable Type Inference (var)",
+        "filename": "13-var-keyword",
+        "path": "06-java8-plus-features/13-var-keyword"
+      },
+      {
+        "num": "14",
+        "title": "Q14: Records in Java 16+ - Advanced Usage",
+        "filename": "14-records-detail",
+        "path": "06-java8-plus-features/14-records-detail"
+      },
+      {
+        "num": "15",
+        "title": "Q15: Sealed Classes in Java 17+ - Advanced Usage",
+        "filename": "15-sealed-classes-detail",
+        "path": "06-java8-plus-features/15-sealed-classes-detail"
+      }
+    ]
+  },
+  {
+    "section_num": "07",
+    "section_id": "07-jvm-internals",
+    "title": "JVM Internals",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: Explain JVM Architecture",
+        "filename": "01-jvm-architecture",
+        "path": "07-jvm-internals/01-jvm-architecture"
+      },
+      {
+        "num": "02",
+        "title": "Q2: How Does Class Loading Work?",
+        "filename": "02-class-loading-mechanism",
+        "path": "07-jvm-internals/02-class-loading-mechanism"
+      },
+      {
+        "num": "03",
+        "title": "Q3: What Are the Different Class Loaders?",
+        "filename": "03-class-loaders",
+        "path": "07-jvm-internals/03-class-loaders"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Explain the Java Memory Model (JMM)",
+        "filename": "04-java-memory-model",
+        "path": "07-jvm-internals/04-java-memory-model"
+      },
+      {
+        "num": "05",
+        "title": "Q5: What GC Algorithms Are Used?",
+        "filename": "05-gc-algorithms",
+        "path": "07-jvm-internals/05-gc-algorithms"
+      },
+      {
+        "num": "06",
+        "title": "Q6: Compare Garbage Collectors (G1, ZGC, Shenandoah)",
+        "filename": "06-gc-collectors",
+        "path": "07-jvm-internals/06-gc-collectors"
+      },
+      {
+        "num": "07",
+        "title": "Q7: How Does JIT Compilation Work?",
+        "filename": "07-jit-compilation",
+        "path": "07-jvm-internals/07-jit-compilation"
+      },
+      {
+        "num": "08",
+        "title": "Q8: How to Understand Java Bytecode?",
+        "filename": "08-bytecode-understanding",
+        "path": "07-jvm-internals/08-bytecode-understanding"
+      },
+      {
+        "num": "09",
+        "title": "Q9: Stack vs Heap in JVM",
+        "filename": "09-stack-vs-heap",
+        "path": "07-jvm-internals/09-stack-vs-heap"
+      },
+      {
+        "num": "10",
+        "title": "Q10: What Is Metaspace?",
+        "filename": "10-metaspace",
+        "path": "07-jvm-internals/10-metaspace"
+      },
+      {
+        "num": "11",
+        "title": "Q11: PermGen vs Metaspace Evolution",
+        "filename": "11-permgen-vs-metaspace",
+        "path": "07-jvm-internals/11-permgen-vs-metaspace"
+      },
+      {
+        "num": "12",
+        "title": "Q12: Key JVM Tuning Parameters",
+        "filename": "12-jvm-tuning-parameters",
+        "path": "07-jvm-internals/12-jvm-tuning-parameters"
+      },
+      {
+        "num": "13",
+        "title": "Q13: How to Monitor JVM Performance?",
+        "filename": "13-monitoring-jvm",
+        "path": "07-jvm-internals/13-monitoring-jvm"
+      },
+      {
+        "num": "14",
+        "title": "Q14: JVM Security Architecture",
+        "filename": "14-jvm-security",
+        "path": "07-jvm-internals/14-jvm-security"
+      },
+      {
+        "num": "15",
+        "title": "Q15: Native Methods and JNI",
+        "filename": "15-native-methods-jni",
+        "path": "07-jvm-internals/15-native-methods-jni"
+      }
+    ]
+  },
+  {
+    "section_num": "08",
+    "section_id": "08-java-io-nio",
+    "title": "Java I/O & NIO",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: Byte Streams vs Character Streams",
+        "filename": "01-byte-vs-character-streams",
+        "path": "08-java-io-nio/01-byte-vs-character-streams"
+      },
+      {
+        "num": "02",
+        "title": "Q2: How Does File I/O Work in Java?",
+        "filename": "02-file-io",
+        "path": "08-java-io-nio/02-file-io"
+      },
+      {
+        "num": "03",
+        "title": "Q3: BufferedReader and BufferedWriter Usage",
+        "filename": "03-buffered-reader-writer",
+        "path": "08-java-io-nio/03-buffered-reader-writer"
+      },
+      {
+        "num": "04",
+        "title": "Q4: How Does Serialization Work?",
+        "filename": "04-serialization",
+        "path": "08-java-io-nio/04-serialization"
+      },
+      {
+        "num": "05",
+        "title": "Q5: What Is Externalizable?",
+        "filename": "05-externalizable",
+        "path": "08-java-io-nio/05-externalizable"
+      },
+      {
+        "num": "06",
+        "title": "Q6: NIO Channels Explained",
+        "filename": "06-nio-channels",
+        "path": "08-java-io-nio/06-nio-channels"
+      },
+      {
+        "num": "07",
+        "title": "Q7: NIO Buffers In Depth",
+        "filename": "07-nio-buffers",
+        "path": "08-java-io-nio/07-nio-buffers"
+      },
+      {
+        "num": "08",
+        "title": "Q8: NIO Selectors for Multiplexed I/O",
+        "filename": "08-nio-selectors",
+        "path": "08-java-io-nio/08-nio-selectors"
+      },
+      {
+        "num": "09",
+        "title": "Q9: Memory-Mapped Files",
+        "filename": "09-memory-mapped-files",
+        "path": "08-java-io-nio/09-memory-mapped-files"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Path API and Files Utility",
+        "filename": "10-path-api",
+        "path": "08-java-io-nio/10-path-api"
+      },
+      {
+        "num": "11",
+        "title": "Q11: File Watching with WatchService",
+        "filename": "11-file-watching",
+        "path": "08-java-io-nio/11-file-watching"
+      },
+      {
+        "num": "12",
+        "title": "Q12: Asynchronous I/O (AIO)",
+        "filename": "12-async-io",
+        "path": "08-java-io-nio/12-async-io"
+      }
+    ]
+  },
+  {
+    "section_num": "09",
+    "section_id": "09-generics-type-system",
+    "title": "Generics & Type System",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: How Do Generic Classes and Methods Work?",
+        "filename": "01-generic-classes-methods",
+        "path": "09-generics-type-system/01-generic-classes-methods"
+      },
+      {
+        "num": "02",
+        "title": "Q2: What Is Type Erasure?",
+        "filename": "02-type-erasure",
+        "path": "09-generics-type-system/02-type-erasure"
+      },
+      {
+        "num": "03",
+        "title": "Q3: What Are Bounded Type Parameters?",
+        "filename": "03-bounded-type-parameters",
+        "path": "09-generics-type-system/03-bounded-type-parameters"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Explain Upper-Bounded Wildcards (? extends)",
+        "filename": "04-wildcards-extends",
+        "path": "09-generics-type-system/04-wildcards-extends"
+      },
+      {
+        "num": "05",
+        "title": "Q5: Explain Lower-Bounded Wildcards (? super)",
+        "filename": "05-wildcards-super",
+        "path": "09-generics-type-system/05-wildcards-super"
+      },
+      {
+        "num": "06",
+        "title": "Q6: What Is the PECS Principle?",
+        "filename": "06-pecs-principle",
+        "path": "09-generics-type-system/06-pecs-principle"
+      },
+      {
+        "num": "07",
+        "title": "Q7: What Are Generic Constraints and Limitations?",
+        "filename": "07-generic-constraints",
+        "path": "09-generics-type-system/07-generic-constraints"
+      },
+      {
+        "num": "08",
+        "title": "Q8: How Does Type Inference Work?",
+        "filename": "08-type-inference",
+        "path": "09-generics-type-system/08-type-inference"
+      },
+      {
+        "num": "09",
+        "title": "Q9: What Is the Diamond Operator?",
+        "filename": "09-diamond-operator",
+        "path": "09-generics-type-system/09-diamond-operator"
+      },
+      {
+        "num": "10",
+        "title": "Q10: What Are Bridge Methods?",
+        "filename": "10-bridge-methods",
+        "path": "09-generics-type-system/10-bridge-methods"
+      },
+      {
+        "num": "11",
+        "title": "Q11: Why Can't You Create Generic Arrays?",
+        "filename": "11-generic-arrays",
+        "path": "09-generics-type-system/11-generic-arrays"
+      },
+      {
+        "num": "12",
+        "title": "Q12: How to Mix Generics with Legacy Code?",
+        "filename": "12-generics-legacy-code",
+        "path": "09-generics-type-system/12-generics-legacy-code"
+      },
+      {
+        "num": "13",
+        "title": "Q13: Explain Covariance and Contravariance",
+        "filename": "13-covariance-contravariance",
+        "path": "09-generics-type-system/13-covariance-contravariance"
+      },
+      {
+        "num": "14",
+        "title": "Q14: How to Design Custom Generic Types?",
+        "filename": "14-custom-generic-types",
+        "path": "09-generics-type-system/14-custom-generic-types"
+      }
+    ]
+  },
+  {
+    "section_num": "10",
+    "section_id": "10-memory-management",
+    "title": "Java Memory Management",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: How Does Stack vs Heap Memory Work in Java?",
+        "filename": "01-stack-vs-heap",
+        "path": "10-memory-management/01-stack-vs-heap"
+      },
+      {
+        "num": "02",
+        "title": "Q2: Explain the Object Lifecycle in Java",
+        "filename": "02-object-lifecycle",
+        "path": "10-memory-management/02-object-lifecycle"
+      },
+      {
+        "num": "03",
+        "title": "Q3: How Do Memory Leaks Occur in Java?",
+        "filename": "03-memory-leaks",
+        "path": "10-memory-management/03-memory-leaks"
+      },
+      {
+        "num": "04",
+        "title": "Q4: What Are Weak References in Java?",
+        "filename": "04-weak-references",
+        "path": "10-memory-management/04-weak-references"
+      },
+      {
+        "num": "05",
+        "title": "Q5: What Are Soft References in Java?",
+        "filename": "05-soft-references",
+        "path": "10-memory-management/05-soft-references"
+      },
+      {
+        "num": "06",
+        "title": "Q6: What Are Reference Queues in Java?",
+        "filename": "06-reference-queues",
+        "path": "10-memory-management/06-reference-queues"
+      },
+      {
+        "num": "08",
+        "title": "Q8: When Should You Use Object Pooling?",
+        "filename": "08-object-pooling",
+        "path": "10-memory-management/08-object-pooling"
+      },
+      {
+        "num": "09",
+        "title": "Q9: How Does the String Pool Work?",
+        "filename": "09-string-pool",
+        "path": "10-memory-management/09-string-pool"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Memory Optimization Techniques in Java",
+        "filename": "10-memory-optimization",
+        "path": "10-memory-management/10-memory-optimization"
+      },
+      {
+        "num": "11",
+        "title": "Q11: How to Profile Memory Usage in Java?",
+        "filename": "11-profiling-memory",
+        "path": "10-memory-management/11-profiling-memory"
+      },
+      {
+        "num": "12",
+        "title": "Q12: Heap Dump Analysis Techniques",
+        "filename": "12-heap-dump-analysis",
+        "path": "10-memory-management/12-heap-dump-analysis"
+      }
+    ]
+  },
+  {
+    "section_num": "11",
+    "section_id": "11-java-security",
+    "title": "Java Security",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: What is the Security Manager (Deprecated)?",
+        "filename": "01-security-manager",
+        "path": "11-java-security/01-security-manager"
+      },
+      {
+        "num": "02",
+        "title": "Q2: How Do Permissions and Policies Work?",
+        "filename": "02-permissions-policies",
+        "path": "11-java-security/02-permissions-policies"
+      },
+      {
+        "num": "03",
+        "title": "Q3: What is Code Signing in Java?",
+        "filename": "03-code-signing",
+        "path": "11-java-security/03-code-signing"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Explain JAAS (Java Authentication and Authorization Service)",
+        "filename": "04-jaas",
+        "path": "11-java-security/04-jaas"
+      },
+      {
+        "num": "05",
+        "title": "Q5: How Does Java Cryptography Work?",
+        "filename": "05-cryptography-basics",
+        "path": "11-java-security/05-cryptography-basics"
+      },
+      {
+        "num": "06",
+        "title": "Q6: What is SecureRandom and Why is It Important?",
+        "filename": "06-secure-random",
+        "path": "11-java-security/06-secure-random"
+      },
+      {
+        "num": "07",
+        "title": "Q7: How Does SSL/TLS Work in Java?",
+        "filename": "07-ssl-tls",
+        "path": "11-java-security/07-ssl-tls"
+      },
+      {
+        "num": "08",
+        "title": "Q8: How to Prevent Injection Attacks?",
+        "filename": "08-preventing-injection",
+        "path": "11-java-security/08-preventing-injection"
+      },
+      {
+        "num": "09",
+        "title": "Q9: What Are Secure Coding Best Practices?",
+        "filename": "09-secure-coding-practices",
+        "path": "11-java-security/09-secure-coding-practices"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Sandboxing and the Module System",
+        "filename": "10-sandboxing-modules",
+        "path": "11-java-security/10-sandboxing-modules"
+      }
+    ]
+  },
+  {
+    "section_num": "12",
+    "section_id": "12-performance-optimization",
+    "title": "Java Performance Optimization",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "How to Tune the JVM for Performance?",
+        "filename": "01-jvm-tuning",
+        "path": "12-performance-optimization/01-jvm-tuning"
+      },
+      {
+        "num": "02",
+        "title": "How to Optimize Garbage Collection?",
+        "filename": "02-gc-optimization",
+        "path": "12-performance-optimization/02-gc-optimization"
+      },
+      {
+        "num": "03",
+        "title": "Memory Management Optimization Techniques",
+        "filename": "03-memory-management-perf",
+        "path": "12-performance-optimization/03-memory-management-perf"
+      },
+      {
+        "num": "04",
+        "title": "How to Optimize Concurrent Code?",
+        "filename": "04-concurrency-optimization",
+        "path": "12-performance-optimization/04-concurrency-optimization"
+      },
+      {
+        "num": "05",
+        "title": "Collection Performance Optimization",
+        "filename": "05-collection-performance",
+        "path": "12-performance-optimization/05-collection-performance"
+      },
+      {
+        "num": "06",
+        "title": "String Handling Optimization",
+        "filename": "06-string-optimization",
+        "path": "12-performance-optimization/06-string-optimization"
+      },
+      {
+        "num": "07",
+        "title": "I/O Performance Optimization",
+        "filename": "07-io-optimization",
+        "path": "12-performance-optimization/07-io-optimization"
+      },
+      {
+        "num": "08",
+        "title": "JDBC and Database Optimization",
+        "filename": "08-jdbc-optimization",
+        "path": "12-performance-optimization/08-jdbc-optimization"
+      },
+      {
+        "num": "09",
+        "title": "Caching Strategies in Java",
+        "filename": "09-caching-strategies",
+        "path": "12-performance-optimization/09-caching-strategies"
+      },
+      {
+        "num": "10",
+        "title": "Profiling Tools and Techniques",
+        "filename": "10-profiling-tools",
+        "path": "12-performance-optimization/10-profiling-tools"
+      },
+      {
+        "num": "11",
+        "title": "Benchmarking with JMH",
+        "filename": "11-benchmarking-jmh",
+        "path": "12-performance-optimization/11-benchmarking-jmh"
+      },
+      {
+        "num": "12",
+        "title": "Are Micro-Optimizations Worth It?",
+        "filename": "12-micro-optimizations",
+        "path": "12-performance-optimization/12-micro-optimizations"
+      },
+      {
+        "num": "13",
+        "title": "Algorithm Selection for Performance",
+        "filename": "13-algorithm-selection",
+        "path": "12-performance-optimization/13-algorithm-selection"
+      },
+      {
+        "num": "14",
+        "title": "Data Structure Selection Guide",
+        "filename": "14-data-structure-selection",
+        "path": "12-performance-optimization/14-data-structure-selection"
+      },
+      {
+        "num": "15",
+        "title": "Application Startup Optimization",
+        "filename": "15-startup-optimization",
+        "path": "12-performance-optimization/15-startup-optimization"
+      }
+    ]
+  },
+  {
+    "section_num": "13",
+    "section_id": "13-framework-integration",
+    "title": "Java Framework Integration",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: How Does Spring Framework Work? \ud83d\udfe1",
+        "filename": "01-spring-basics",
+        "path": "13-framework-integration/01-spring-basics"
+      },
+      {
+        "num": "02",
+        "title": "Q2: Explain Dependency Injection in Depth \ud83d\udfe0",
+        "filename": "02-dependency-injection",
+        "path": "13-framework-integration/02-dependency-injection"
+      },
+      {
+        "num": "03",
+        "title": "Q3: Hibernate/JPA Fundamentals \ud83d\udfe1",
+        "filename": "03-hibernate-jpa",
+        "path": "13-framework-integration/03-hibernate-jpa"
+      },
+      {
+        "num": "04",
+        "title": "Q4: JUnit 5 Testing Essentials \ud83d\udfe1",
+        "filename": "04-junit-testing",
+        "path": "13-framework-integration/04-junit-testing"
+      },
+      {
+        "num": "05",
+        "title": "Q5: Mockito Fundamentals \ud83d\udfe1",
+        "filename": "05-mockito-basics",
+        "path": "13-framework-integration/05-mockito-basics"
+      },
+      {
+        "num": "06",
+        "title": "Q6: Maven vs Gradle Build Tools \ud83d\udfe1",
+        "filename": "06-maven-gradle",
+        "path": "13-framework-integration/06-maven-gradle"
+      },
+      {
+        "num": "07",
+        "title": "Q7: Project Lombok Usage \ud83d\udfe2",
+        "filename": "07-lombok",
+        "path": "13-framework-integration/07-lombok"
+      },
+      {
+        "num": "08",
+        "title": "Q8: SLF4J Logging Best Practices \ud83d\udfe2",
+        "filename": "08-logging-slf4j",
+        "path": "13-framework-integration/08-logging-slf4j"
+      }
+    ]
+  },
+  {
+    "section_num": "14",
+    "section_id": "14-system-design",
+    "title": "System Design Questions (Bonus)",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: Design a Thread Pool",
+        "filename": "01-design-thread-pool",
+        "path": "14-system-design/01-design-thread-pool"
+      },
+      {
+        "num": "02",
+        "title": "Q2: Design a Distributed Cache",
+        "filename": "02-design-cache",
+        "path": "14-system-design/02-design-cache"
+      },
+      {
+        "num": "03",
+        "title": "Q3: Design a Connection Pool",
+        "filename": "03-design-connection-pool",
+        "path": "14-system-design/03-design-connection-pool"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Design a Message Queue",
+        "filename": "04-design-message-queue",
+        "path": "14-system-design/04-design-message-queue"
+      },
+      {
+        "num": "05",
+        "title": "Q5: Design a Rate Limiter",
+        "filename": "05-design-rate-limiter",
+        "path": "14-system-design/05-design-rate-limiter"
+      },
+      {
+        "num": "06",
+        "title": "Q6: Design a File System",
+        "filename": "06-design-file-system",
+        "path": "14-system-design/06-design-file-system"
+      },
+      {
+        "num": "07",
+        "title": "Q7: Design a URL Shortener",
+        "filename": "07-design-url-shortener",
+        "path": "14-system-design/07-design-url-shortener"
+      },
+      {
+        "num": "08",
+        "title": "Q8: Design a Distributed Counter",
+        "filename": "08-design-distributed-counter",
+        "path": "14-system-design/08-design-distributed-counter"
+      },
+      {
+        "num": "09",
+        "title": "Q9: Design a Leaderboard",
+        "filename": "09-design-leaderboard",
+        "path": "14-system-design/09-design-leaderboard"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Design a Chat System",
+        "filename": "10-design-chat-system",
+        "path": "14-system-design/10-design-chat-system"
+      }
+    ]
+  },
+  {
+    "section_num": "15",
+    "section_id": "15-behavioral-scenarios",
+    "title": "Behavioral Scenarios (Bonus)",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Q1: Technical Leadership Scenarios",
+        "filename": "01-technical-leadership",
+        "path": "15-behavioral-scenarios/01-technical-leadership"
+      },
+      {
+        "num": "02",
+        "title": "Q2: Team Collaboration Challenges",
+        "filename": "02-team-collaboration",
+        "path": "15-behavioral-scenarios/02-team-collaboration"
+      },
+      {
+        "num": "03",
+        "title": "Q3: Debugging Complex Issues",
+        "filename": "03-debugging-complex-issues",
+        "path": "15-behavioral-scenarios/03-debugging-complex-issues"
+      },
+      {
+        "num": "04",
+        "title": "Q4: Performance Troubleshooting Stories",
+        "filename": "04-performance-troubleshooting",
+        "path": "15-behavioral-scenarios/04-performance-troubleshooting"
+      },
+      {
+        "num": "05",
+        "title": "Q5: Code Review Scenarios",
+        "filename": "05-code-review-scenarios",
+        "path": "15-behavioral-scenarios/05-code-review-scenarios"
+      },
+      {
+        "num": "06",
+        "title": "Q6: Architectural Decision-Making",
+        "filename": "06-architectural-decisions",
+        "path": "15-behavioral-scenarios/06-architectural-decisions"
+      },
+      {
+        "num": "07",
+        "title": "Q7: Handling Technical Debt",
+        "filename": "07-handling-technical-debt",
+        "path": "15-behavioral-scenarios/07-handling-technical-debt"
+      },
+      {
+        "num": "08",
+        "title": "Q8: Mentoring Junior Developers",
+        "filename": "08-mentoring-juniors",
+        "path": "15-behavioral-scenarios/08-mentoring-juniors"
+      },
+      {
+        "num": "09",
+        "title": "Q9: Production Incident Response",
+        "filename": "09-production-incident-response",
+        "path": "15-behavioral-scenarios/09-production-incident-response"
+      },
+      {
+        "num": "10",
+        "title": "Q10: Cross-Team Communication",
+        "filename": "10-cross-team-communication",
+        "path": "15-behavioral-scenarios/10-cross-team-communication"
+      }
+    ]
+  },
+  {
+    "section_num": "16",
+    "section_id": "16-competitive-programming",
+    "title": "Competitive Programming & Algorithm Patterns for Big Tech Interviews",
+    "chapters": [
+      {
+        "num": "01",
+        "title": "Two Pointers Pattern",
+        "filename": "01-two-pointers",
+        "path": "16-competitive-programming/01-two-pointers"
+      },
+      {
+        "num": "02",
+        "title": "Sliding Window Pattern",
+        "filename": "02-sliding-window",
+        "path": "16-competitive-programming/02-sliding-window"
+      },
+      {
+        "num": "03",
+        "title": "Binary Search Pattern",
+        "filename": "03-binary-search",
+        "path": "16-competitive-programming/03-binary-search"
+      },
+      {
+        "num": "04",
+        "title": "BFS/DFS Pattern",
+        "filename": "04-bfs-dfs-patterns",
+        "path": "16-competitive-programming/04-bfs-dfs-patterns"
+      },
+      {
+        "num": "05",
+        "title": "Backtracking Pattern",
+        "filename": "05-backtracking",
+        "path": "16-competitive-programming/05-backtracking"
+      },
+      {
+        "num": "06",
+        "title": "Dynamic Programming Pattern",
+        "filename": "06-dynamic-programming",
+        "path": "16-competitive-programming/06-dynamic-programming"
+      },
+      {
+        "num": "07",
+        "title": "Monotonic Stack/Queue Pattern",
+        "filename": "07-monotonic-stack-queue",
+        "path": "16-competitive-programming/07-monotonic-stack-queue"
+      },
+      {
+        "num": "08",
+        "title": "Union-Find (Disjoint Set Union) Pattern",
+        "filename": "08-union-find",
+        "path": "16-competitive-programming/08-union-find"
+      },
+      {
+        "num": "09",
+        "title": "Topological Sort Pattern",
+        "filename": "09-topological-sort",
+        "path": "16-competitive-programming/09-topological-sort"
+      },
+      {
+        "num": "10",
+        "title": "Trie (Prefix Tree) Pattern",
+        "filename": "10-trie",
+        "path": "16-competitive-programming/10-trie"
+      },
+      {
+        "num": "11",
+        "title": "Graph Algorithms Pattern",
+        "filename": "11-graph-algorithms",
+        "path": "16-competitive-programming/11-graph-algorithms"
+      },
+      {
+        "num": "12",
+        "title": "Segment Tree & Fenwick Tree Pattern",
+        "filename": "12-segment-fenwick-tree",
+        "path": "16-competitive-programming/12-segment-fenwick-tree"
+      },
+      {
+        "num": "13",
+        "title": "Bit Manipulation Pattern",
+        "filename": "13-bit-manipulation",
+        "path": "16-competitive-programming/13-bit-manipulation"
+      }
+    ]
+  }
+]
