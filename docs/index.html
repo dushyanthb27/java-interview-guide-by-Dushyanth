@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Interview Guide - Documentation</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f5f5;
+        }
+        .sidebar {
+            width: 300px;
+            background-color: #1e293b;
+            color: white;
+            padding: 0;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            border-right: 1px solid #334155;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #334155;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .sidebar-header h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .sidebar-header .subtitle {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .toc {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .toc-section {
+            margin: 0;
+        }
+        .toc-section-header {
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            transition: background-color 0.2s;
+            user-select: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+        .toc-section-header:hover {
+            background-color: #1e293b;
+            color: #94a3b8;
+        }
+        .toc-section-header .expand-icon {
+            float: right;
+            transition: transform 0.2s;
+            font-size: 0.7rem;
+        }
+        .toc-section-header.expanded .expand-icon {
+            transform: rotate(90deg);
+        }
+        .toc-chapters {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #1e293b;
+        }
+        .toc-chapters.expanded {
+            max-height: 2000px;
+            transition: max-height 0.5s ease-in;
+        }
+        .toc-chapter {
+            padding: 8px 20px 8px 40px;
+            border-bottom: 1px solid #1e293b;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .toc-chapter:hover {
+            background-color: #334155;
+            color: #38bdf8;
+            padding-left: 44px;
+        }
+        .toc-chapter.active {
+            color: #38bdf8;
+            background-color: #1e3a5f;
+            border-left: 3px solid #38bdf8;
+            padding-left: 37px;
+        }
+        .main {
+            flex: 1;
+            margin-left: 300px;
+            padding: 40px 60px;
+            max-width: 900px;
+        }
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .chapter-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            line-height: 1.3;
+        }
+        .content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            line-height: 1.7;
+        }
+        .content h1, .content h2, .content h3, .content h4 {
+            color: #1e293b;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .content h1 { font-size: 1.75rem; border-bottom: 2px solid #38bdf8; padding-bottom: 8px; }
+        .content h2 { font-size: 1.5rem; color: #334155; }
+        .content h3 { font-size: 1.25rem; color: #475569; }
+        .content p { margin-bottom: 16px; color: #334155; }
+        .content ul, .content ol { margin-bottom: 16px; padding-left: 24px; color: #334155; }
+        .content li { margin-bottom: 8px; }
+        .content code {
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "SF Mono", "Fira Code", monospace;
+            font-size: 0.9em;
+            color: #e11d48;
+        }
+        .content pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        .content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .content blockquote {
+            border-left: 4px solid #38bdf8;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #64748b;
+            font-style: italic;
+        }
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .content th, .content td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        .content th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .content tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+        .content a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        .content a:hover {
+            text-decoration: underline;
+        }
+        .content hr {
+            border: none;
+            border-top: 1px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #94a3b8;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+        .empty-state h2 {
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        .breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #38bdf8;
+        }
+        .breadcrumb span {
+            color: #cbd5e1;
+        }
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 100;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 101;
+                background: #1e293b;
+                color: white;
+                border: none;
+                padding: 10px 14px;
+                border-radius: 6px;
+                cursor: pointer;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            }
+        }
+        @media (min-width: 1025px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+        /* Code highlighting */
+        .content .hljs-keyword { color: #c678dd; }
+        .content .hljs-string { color: #98c379; }
+        .content .hljs-number { color: #d19a66; }
+        .content .hljs-function { color: #61afef; }
+        .content .hljs-title { color: #e06c75; }
+        .content .hljs-comment { color: #5c6370; font-style: italic; }
+        .content .hljs-type { color: #e5c07b; }
+        .content .hljs-literal { color: #d19a66; }
+        .content .hljs-meta { color: #56b6c2; }
+        .content .hljs-built_in { color: #e06c75; }
+        /* Collapsible content */
+        details {
+            margin: 16px 0;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #38bdf8;
+            padding: 8px 12px;
+            background: #f0f9ff;
+            border-radius: 4px;
+            border: 1px solid #bae6fd;
+        }
+        summary:hover {
+            background: #e0f2fe;
+        }
+        details[open] summary {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-bottom: none;
+        }
+        details > div {
+            padding: 12px;
+            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+        }
+        /* Search */
+        .search-box {
+            padding: 12px 20px;
+            border-bottom: 1px solid #334155;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: #38bdf8;
+        }
+        .search-box input::placeholder {
+            color: #64748b;
+        }
+        .toc-chapter.hidden {
+            display: none;
+        }
+        .toc-section-header.hidden {
+            display: none;
+        }
+        /* Code copy button */
+        .code-block {
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #334155;
+            color: #e2e8f0;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .code-block:hover .copy-btn {
+            opacity: 1;
+        }
+        .copy-btn:hover {
+            background: #475569;
+        }
+        .copy-btn.copied {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Java Interview Guide</h1>
+            <div class="subtitle">Complete Reference Documentation</div>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search chapters..." oninput="filterTOC(this.value)">
+        </div>
+        <ul class="toc" id="toc">
+            <!-- TOC will be populated by JavaScript -->
+        </ul>
+    </div>
+
+    <div class="main">
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="#" onclick="showHome()">Home</a>
+            <span> / </span>
+            <span id="bc-section">Select a section</span>
+            <span id="bc-chapter" style="display: none;"> / <span id="bc-chapter-text"></span></span>
+        </div>
+        <div class="header">
+            <div class="section-title" id="sectionTitle">Welcome</div>
+            <h1 class="chapter-title" id="chapterTitle">Java Interview Guide</h1>
+        </div>
+        <div id="content" class="content">
+            <div class="empty-state">
+                <h2>📚 Java Interview Guide</h2>
+                <p>Select a chapter from the sidebar to start reading.</p>
+                <p style="margin-top: 20px; font-size: 0.9rem;">16 sections • 200+ topics • Complete interview preparation</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tocData = [];
+        let currentSection = null;
+        let currentChapter = null;
+
+        // Load TOC from JSON
+        fetch('toc.json')
+            .then(response => response.json())
+            .then(toc => {
+                tocData = toc;
+                renderTOC(toc);
+            })
+            .catch(error => console.error('Error loading TOC:', error));
+
+        function renderTOC(toc) {
+            const ul = document.getElementById('toc');
+            toc.forEach((section, sectionIndex) => {
+                const sectionLi = document.createElement('li');
+                sectionLi.className = 'toc-section';
+                sectionLi.innerHTML = `
+                    <div class="toc-section-header" onclick="toggleSection(this)">
+                        ${section.title}
+                        <span class="expand-icon">▶</span>
+                    </div>
+                    <ul class="toc-chapters" id="chapters-${section.section_id}"></ul>
+                `;
+                ul.appendChild(sectionLi);
+
+                const chaptersUl = sectionLi.querySelector('.toc-chapters');
+                section.chapters.forEach(chapter => {
+                    const li = document.createElement('li');
+                    li.className = 'toc-chapter';
+                    li.dataset.section = section.section_id;
+                    li.dataset.chapter = chapter.filename;
+                    li.textContent = chapter.title;
+                    li.onclick = (e) => {
+                        e.stopPropagation();
+                        loadChapter(section.section_id, chapter.filename, section.title, chapter.title);
+                    };
+                    chaptersUl.appendChild(li);
+                });
+            });
+        }
+
+        function toggleSection(header) {
+            const chapters = header.nextElementSibling;
+            const isExpanded = chapters.classList.contains('expanded');
+
+            // Close all other sections
+            document.querySelectorAll('.toc-chapters.expanded').forEach(c => {
+                if (c !== chapters) {
+                    c.classList.remove('expanded');
+                    c.previousElementSibling.classList.remove('expanded');
+                }
+            });
+
+            if (isExpanded) {
+                chapters.classList.remove('expanded');
+                header.classList.remove('expanded');
+            } else {
+                chapters.classList.add('expanded');
+                header.classList.add('expanded');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        function filterTOC(query) {
+            const lowerQuery = query.toLowerCase().trim();
+            document.querySelectorAll('.toc-chapter').forEach(chapter => {
+                const text = chapter.textContent.toLowerCase();
+                const section = chapter.closest('.toc-section');
+                const sectionHeader = section.querySelector('.toc-section-header');
+                const sectionTitle = sectionHeader.textContent.toLowerCase();
+
+                const matches = lowerQuery === '' || text.includes(lowerQuery) || sectionTitle.includes(lowerQuery);
+                chapter.classList.toggle('hidden', !matches);
+            });
+
+            document.querySelectorAll('.toc-section').forEach(section => {
+                const chapters = section.querySelectorAll('.toc-chapter:not(.hidden)');
+                const sectionHeader = section.querySelector('.toc-section-header');
+                const hasVisibleChapters = chapters.length > 0;
+                const sectionMatches = lowerQuery === '' || sectionHeader.textContent.toLowerCase().includes(lowerQuery);
+
+                sectionHeader.classList.toggle('hidden', !hasVisibleChapters && !sectionMatches);
+                if (hasVisibleChapters && lowerQuery) {
+                    section.querySelector('.toc-chapters').classList.add('expanded');
+                    sectionHeader.classList.add('expanded');
+                }
+            });
+        }
+
+        function loadChapter(sectionId, chapterFile, sectionTitle, chapterTitle) {
+            // Update active state
+            document.querySelectorAll('.toc-chapter.active').forEach(el => el.classList.remove('active'));
+            const activeChapter = document.querySelector(`.toc-chapter[data-section="${sectionId}"][data-chapter="${chapterFile}"]`);
+            if (activeChapter) activeChapter.classList.add('active');
+
+            // Update breadcrumb
+            document.getElementById('bc-section').textContent = sectionTitle;
+            document.getElementById('bc-chapter').style.display = 'inline';
+            document.getElementById('bc-chapter-text').textContent = chapterTitle;
+
+            // Update header
+            document.getElementById('sectionTitle').textContent = sectionTitle;
+            document.getElementById('chapterTitle').textContent = chapterTitle;
+
+            // Show loading
+            document.getElementById('content').innerHTML = '<div class="loading">Loading...</div>';
+
+            // Fetch chapter content
+            fetch(`content/${sectionId}/${chapterFile}.json`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Not found');
+                    return response.json();
+                })
+                .then(chapter => {
+                    renderContent(chapter);
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 1024) {
+                        document.getElementById('sidebar').classList.remove('open');
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('content').innerHTML = `
+                        <div class="empty-state">
+                            <h2>Error Loading Content</h2>
+                            <p>Could not load the chapter. Please try again.</p>
+                            <p style="font-size: 0.8rem; color: #94a3b8;">${error.message}</p>
+                        </div>
+                    `;
+                    console.error('Error loading chapter:', error);
+                });
+        }
+
+        function renderContent(chapter) {
+            const contentDiv = document.getElementById('content');
+            contentDiv.innerHTML = chapter.content;
+
+            // Add copy buttons to code blocks
+            contentDiv.querySelectorAll('pre').forEach(pre => {
+                pre.classList.add('code-block');
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.textContent = 'Copy';
+                btn.onclick = () => copyCode(pre, btn);
+                pre.appendChild(btn);
+            });
+
+            // Initialize collapsible details
+            contentDiv.querySelectorAll('details').forEach(detail => {
+                if (detail.open) {
+                    detail.querySelector('summary').click(); // trigger to ensure proper state
+                }
+            });
+
+            // Highlight code blocks if highlight.js is available
+            if (window.hljs) {
+                contentDiv.querySelectorAll('pre code').forEach(block => {
+                    hljs.highlightElement(block);
+                });
+            }
+        }
+
+        function copyCode(pre, btn) {
+            const code = pre.querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function showHome() {
+            document.querySelectorAll('.toc-chapter.active').forEach(el => el.classList.remove('active'));
+            document.getElementById('bc-section').textContent = 'Select a section';
+            document.getElementById('bc-chapter').style.display = 'none';
+            document.getElementById('sectionTitle').textContent = 'Welcome';
+            document.getElementById('chapterTitle').textContent = 'Java Interview Guide';
+            document.getElementById('content').innerHTML = `
+                <div class="empty-state">
+                    <h2>📚 Java Interview Guide</h2>
+                    <p>Select a chapter from the sidebar to start reading.</p>
+                    <p style="margin-top: 20px; font-size: 0.9rem;">16 sections • 200+ topics • Complete interview preparation</p>
+                </div>
+            `;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        });
+
+        // Load highlight.js for syntax highlighting
+        const hljsScript = document.createElement('script');
+        hljsScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+        hljsScript.onload = () => {
+            window.hljs = hljs;
+            document.querySelectorAll('pre code').forEach(block => hljs.highlightElement(block));
+        };
+        document.head.appendChild(hljsScript);
+
+        const hljsCss = document.createElement('link');
+        hljsCss.rel = 'stylesheet';
+        hljsCss.href = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css';
+        document.head.appendChild(hljsCss);
+    </script>
+</body>
+</html>
