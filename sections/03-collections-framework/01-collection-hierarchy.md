@@ -14,6 +14,9 @@ The Java Collections Framework is built around a hierarchy of interfaces that de
 
 Here's the complete structure:
 
+<details open>
+<summary><b>📐 Full Hierarchy Overview (Unicode Box Diagram)</b></summary>
+
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
 │                                      Iterable<T>                                       │
@@ -59,6 +62,94 @@ Here's the complete structure:
     │                 TreeMap<K, V>                 │   │  ConcurrentHashMap<K, V>      │
     └───────────────────────────────────────────────┘   └───────────────────────────────┘
 ```
+</details>
+
+#### 📂 Collapsible Category Branches:
+
+<details>
+<summary><b>1. List&lt;T&gt; Hierarchy (Ordered, Index-based, Duplicates allowed)</b></summary>
+
+```text
+┌──────────────────────────────────────┐
+│               List<T>                │
+└──────────────────┬───────────────────┘
+                   │ implements
+  ┌────────────────┼────────────────┐
+  │                │                │
+┌─▼──────────┐ ┌───▼──────────┐ ┌───▼──────────┐
+│ ArrayList  │ │  LinkedList  │ │    Vector    │
+│  (Array)   │ │(Doubly-linked│ │(Synchronized)│
+└────────────┘ └──────────────┘ └───────┬──────┘
+                                        │ extends
+                                ┌───────▼──────┐
+                                │    Stack     │
+                                └──────────────┘
+```
+</details>
+
+<details>
+<summary><b>2. Set&lt;T&gt; Hierarchy (Unique Elements, No Duplicates)</b></summary>
+
+```text
+┌──────────────────────────────────────────────────┐
+│                      Set<T>                      │
+└────────┬────────────────────────────────┬────────┘
+         │ extends                        │ implements
+┌────────▼────────┐               ┌───────▼────────┐
+│  SortedSet<T>   │               │    HashSet     │
+└────────┬────────┘               └───────┬────────┘
+         │ extends                        │ extends
+┌────────▼────────┐               ┌───────▼────────┐
+│ NavigableSet<T> │               │ LinkedHashSet  │
+└────────┬────────┘               └────────────────┘
+         │ implements
+┌────────▼────────┐
+│     TreeSet     │
+│ (Red-Black tree)│
+└─────────────────┘
+```
+</details>
+
+<details>
+<summary><b>3. Queue&lt;T&gt; &amp; Deque&lt;T&gt; Hierarchy (FIFO, LIFO &amp; Double-ended)</b></summary>
+
+```text
+┌──────────────────────────────────────┐
+│               Queue<T>               │
+└──────────────────┬───────────────────┘
+                   │ extends
+┌──────────────────▼───────────────────┐
+│               Deque<T>               │
+└────────┬─────────────────────┬───────┘
+         │ implements          │ implements
+┌────────▼─────────┐    ┌──────▼─────────┐
+│    ArrayDeque    │    │   LinkedList   │
+└──────────────────┘    └────────────────┘
+```
+</details>
+
+<details>
+<summary><b>4. Map&lt;K, V&gt; Hierarchy (Separate Hierarchy — Key-Value Pairs)</b></summary>
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│                          Map<K, V>                           │
+└──────────────┬───────────────────────────────┬───────────────┘
+               │ extends                       │ implements
+┌──────────────▼──────────────┐ ┌──────────────▼───────────────┐
+│       SortedMap<K, V>       │ │   HashMap<K, V> / Hashtable  │
+└──────────────┬──────────────┘ └──────────────┬───────────────┘
+               │ extends                       │ extends
+┌──────────────▼──────────────┐ ┌──────────────▼───────────────┐
+│      NavigableMap<K, V>     │ │     LinkedHashMap<K, V>      │
+└──────────────┬──────────────┘ └──────────────────────────────┘
+               │ implements
+┌──────────────▼──────────────┐ ┌──────────────────────────────┐
+│        TreeMap<K, V>        │ │   ConcurrentHashMap<K, V>    │
+│      (Red-Black tree)       │ │     (Thread-safe bin-lock)   │
+└─────────────────────────────┘ └──────────────────────────────┘
+```
+</details>
 
 Starting from the top — `Iterable<T>` is the foundation that makes any collection work with enhanced for-loops:
 

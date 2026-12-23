@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>Java Collections Framework Explorer</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <style>
+        /*
+         * Design Plan: Java Collections Architecture Explorer
+         * - Color: Deep Slate & Electric Cyan (`--bg: #090d16`, `--surface: #111827`, `--border: #1e293b`, `--accent: #38bdf8`, `--accent-glow: rgba(56, 189, 248, 0.15)`, `--text: #f8fafc`, `--muted: #94a3b8`, `--success: #34d399`, `--warning: #fbbf24`, `--list-col: #818cf8`, `--set-col: #f472b6`, `--queue-col: #34d399`, `--map-col: #fb923c`)
+         * - Type: 'Plus Jakarta Sans' for UI and headers, 'JetBrains Mono' for code, interfaces, and technical specs.
+         * - Layout: Interactive hierarchical tree explorer with collapsible branches, side-by-side contract inspector, time complexity matrix, and live code sandbox.
+         */
+
+        :root {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-hover: #1f2937;
+            --border: #1e293b;
+            --border-hover: #334155;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+
+            --list: #818cf8;
+            --set: #f472b6;
+            --queue: #34d399;
+            --map: #fb923c;
+
+            color-scheme: dark;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --surface-hover: #f1f5f9;
+                --border: #e2e8f0;
+                --border-hover: #cbd5e1;
+                --accent: #0284c7;
+                --accent-hover: #0369a1;
+                --accent-glow: rgba(2, 132, 199, 0.1);
+                --text: #0f172a;
+                --muted: #64748b;
+                --success: #059669;
+                --warning: #d97706;
+                --danger: #dc2626;
+
+                --list: #6366f1;
+                --set: #db2777;
+                --queue: #059669;
+                --map: #ea580c;
+
+                color-scheme: light;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-hover: #1f2937;
+            --border: #1e293b;
+            --border-hover: #334155;
+            --accent: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+
+            --list: #818cf8;
+            --set: #f472b6;
+            --queue: #34d399;
+            --map: #fb923c;
+
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            padding-top: max(16px, env(safe-area-inset-top, 0px));
+            padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            z-index: 1000;
+            background: var(--surface);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: radial-gradient(circle at right top, var(--accent-glow), transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .badge.accent {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text);
+            text-wrap: balance;
+        }
+
+        p.subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Controls / Tabs */
+        .view-controls {
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-top: 8px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #090d16;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        @media (prefers-color-scheme: light) {
+            .tab-btn.active {
+                color: #ffffff;
+            }
+        }
+
+        /* Main Workspace Grid */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media(max-width: 1024px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card / Panel */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Interactive Tree Diagram */
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+        }
+
+        .tree-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .tree-toolbar button {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tree-toolbar button:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        .tree-root {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .node {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            min-width: 180px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .node:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--accent-glow);
+        }
+
+        .node.selected {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .node .node-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .node .toggle-icon {
+            font-size: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: transform 0.2s;
+        }
+
+        .node.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .node .node-subtitle {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .tree-branches {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+        }
+
+        .branch-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            position: relative;
+        }
+
+        .branch-group::before {
+            content: "";
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            width: 2px;
+            height: 16px;
+            background: var(--border);
+        }
+
+        .tree-root > .node::after {
+            content: "";
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            width: 2px;
+            height: 16px;
+            background: var(--border);
+        }
+
+        .sub-nodes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            align-items: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .sub-nodes.collapsed {
+            max-height: 0;
+            opacity: 0;
+            margin: 0;
+            pointer-events: none;
+        }
+
+        /* Color Coding by Category */
+        .node.category-iterable { border-top: 4px solid var(--accent); }
+        .node.category-collection { border-top: 4px solid var(--text); }
+        .node.category-list { border-top: 4px solid var(--list); }
+        .node.category-set { border-top: 4px solid var(--set); }
+        .node.category-queue { border-top: 4px solid var(--queue); }
+        .node.category-map { border-top: 4px solid var(--map); }
+
+        /* Inspector Panel */
+        .inspector {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: sticky;
+            top: 24px;
+        }
+
+        .inspector-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .inspector-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .prop-card {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .prop-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .prop-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .description-box {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--muted);
+            background: var(--surface-hover);
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .code-preview {
+            background: #020617;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Matrix Table View */
+        .matrix-table-wrapper {
+            overflow-x: auto;
+        }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        table.matrix th, table.matrix td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table.matrix th {
+            background: var(--surface-hover);
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        table.matrix tr:hover td {
+            background: var(--surface-hover);
+        }
+
+        table.matrix td code {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--surface-hover);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        /* Playground / Search View */
+        .search-filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 240px;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px var(--accent-glow);
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill:hover, .filter-pill.active {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .collection-card {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-hover);
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .card-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .type-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .type-tag.list { background: rgba(129, 140, 248, 0.15); color: var(--list); }
+        .type-tag.set { background: rgba(244, 114, 182, 0.15); color: var(--set); }
+        .type-tag.queue { background: rgba(52, 211, 153, 0.15); color: var(--queue); }
+        .type-tag.map { background: rgba(251, 146, 60, 0.15); color: var(--map); }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .card-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-detail-item {
+            background: var(--surface);
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .card-detail-label {
+            color: var(--muted);
+            font-size: 0.7rem;
+        }
+
+        .card-detail-val {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* Hidden utility */
+        .hidden-view {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.75rem; }
+            .tree-branches { flex-direction: column; align-items: center; }
+            .branch-group::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="badge-group">
+                    <span class="badge accent">Java 17 & 21 Ready</span>
+                    <span class="badge">228 Interview Q&A</span>
+                    <span class="badge">Interactive Explorer</span>
+                </div>
+                <div class="badge">Collections Framework v2026</div>
+            </div>
+            <div>
+                <h1>Java Collections Architecture Explorer</h1>
+                <p class="subtitle">An interactive architectural breakdown of the Java Collections Framework, featuring inheritance trees, time complexity matrices, thread safety guarantees, and Java 21 Sequenced Collections.</p>
+            </div>
+            <div class="view-controls">
+                <button class="tab-btn active" onclick="switchView('tree')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    Interactive Tree
+                </button>
+                <button class="tab-btn" onclick="switchView('matrix')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                    Complexity Matrix
+                </button>
+                <button class="tab-btn" onclick="switchView('explorer')">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"></path></svg>
+                    All Implementations
+                </button>
+            </div>
+        </header>
+
+        <!-- VIEW 1: INTERACTIVE TREE -->
+        <div id="view-tree" class="workspace">
+            <div class="panel">
+                <h2>
+                    <span>Inheritance & Interface Hierarchy</span>
+                    <span style="font-size: 0.8rem; color: var(--muted); font-weight: 500;">Click any node to inspect contract</span>
+                </h2>
+
+                <div class="tree-container">
+                    <div class="tree-toolbar">
+                        <button onclick="expandAll()">Expand All</button>
+                        <button onclick="collapseAll()">Collapse All</button>
+                    </div>
+
+                    <div class="tree-root">
+                        <!-- ROOT: Iterable -->
+                        <div class="node category-iterable selected" onclick="selectNode('iterable')">
+                            <div class="node-title">Iterable&lt;T&gt;</div>
+                            <div class="node-subtitle">Root Interface (for-each support)</div>
+                        </div>
+
+                        <!-- ROOT: Collection -->
+                        <div class="node category-collection" onclick="selectNode('collection')">
+                            <div class="node-title">Collection&lt;T&gt;</div>
+                            <div class="node-subtitle">Base Collection Contract</div>
+                        </div>
+
+                        <!-- 3 MAIN BRANCHES -->
+                        <div class="tree-branches" style="width: 100%; max-width: 900px;">
+                            <!-- LIST BRANCH -->
+                            <div class="branch-group">
+                                <div class="node category-list collapsed" onclick="toggleSubNodes(this); selectNode('list');" data-branch="list">
+                                    <div class="node-title">List&lt;T&gt; <span class="toggle-icon">▼</span></div>
+                                    <div class="node-subtitle">Ordered, Index-based, Duplicates</div>
+                                </div>
+                                <div class="sub-nodes collapsed" id="sub-list">
+                                    <div class="node category-list" onclick="selectNode('arraylist')" style="width: 100%;">
+                                        <div class="node-title">ArrayList</div>
+                                        <div class="node-subtitle">Dynamic Array (O(1) random access)</div>
+                                    </div>
+                                    <div class="node category-list" onclick="selectNode('linkedlist')" style="width: 100%;">
+                                        <div class="node-title">LinkedList</div>
+                                        <div class="node-subtitle">Doubly Linked List / Deque</div>
+                                    </div>
+                                    <div class="node category-list" onclick="selectNode('vector')" style="width: 100%;">
+                                        <div class="node-title">Vector / Stack</div>
+                                        <div class="node-subtitle">Legacy Synchronized</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SET BRANCH -->
+                            <div class="branch-group">
+                                <div class="node category-set collapsed" onclick="toggleSubNodes(this); selectNode('set');" data-branch="set">
+                                    <div class="node-title">Set&lt;T&gt; <span class="toggle-icon">▼</span></div>
+                                    <div class="node-subtitle">Unique Elements, No Duplicates</div>
+                                </div>
+                                <div class="sub-nodes collapsed" id="sub-set">
+                                    <div class="node category-set" onclick="selectNode('hashset')" style="width: 100%;">
+                                        <div class="node-title">HashSet</div>
+                                        <div class="node-subtitle">Hash Table backed (O(1))</div>
+                                    </div>
+                                    <div class="node category-set" onclick="selectNode('linkedhashset')" style="width: 100%;">
+                                        <div class="node-title">LinkedHashSet</div>
+                                        <div class="node-subtitle">Insertion Order Preserved</div>
+                                    </div>
+                                    <div class="node category-set" onclick="selectNode('treeset')" style="width: 100%;">
+                                        <div class="node-title">TreeSet (NavigableSet)</div>
+                                        <div class="node-subtitle">Sorted Red-Black Tree (O(log n))</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QUEUE BRANCH -->
+                            <div class="branch-group">
+                                <div class="node category-queue collapsed" onclick="toggleSubNodes(this); selectNode('queue');" data-branch="queue">
+                                    <div class="node-title">Queue&lt;T&gt; / Deque&lt;T&gt; <span class="toggle-icon">▼</span></div>
+                                    <div class="node-subtitle">FIFO & Double-ended Queues</div>
+                                </div>
+                                <div class="sub-nodes collapsed" id="sub-queue">
+                                    <div class="node category-queue" onclick="selectNode('arraydeque')" style="width: 100%;">
+                                        <div class="node-title">ArrayDeque</div>
+                                        <div class="node-subtitle">Resizable Array Queue (Faster than Stack)</div>
+                                    </div>
+                                    <div class="node category-queue" onclick="selectNode('priorityqueue')" style="width: 100%;">
+                                        <div class="node-title">PriorityQueue</div>
+                                        <div class="node-subtitle">Binary Heap (Min/Max Heap)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MAP BRANCH (Separate) -->
+                        <div style="margin-top: 24px; width: 100%; display: flex; flex-direction: column; align-items: center; border-top: 2px dashed var(--border); padding-top: 24px;">
+                            <div class="node category-map collapsed" onclick="toggleSubNodes(this); selectNode('map');" style="min-width: 280px;" data-branch="map">
+                                <div class="node-title">Map&lt;K, V&gt; (Separate Hierarchy) <span class="toggle-icon">▼</span></div>
+                                <div class="node-subtitle">Key-Value Pairs — Not a Collection</div>
+                            </div>
+                            <div class="tree-branches" style="margin-top: 16px; width: 100%; max-width: 900px;">
+                                <div class="branch-group">
+                                    <div class="node category-map" onclick="selectNode('hashmap')" style="width: 100%;">
+                                        <div class="node-title">HashMap</div>
+                                        <div class="node-subtitle">Array + LinkedList + Red-Black Tree</div>
+                                    </div>
+                                    <div class="node category-map" onclick="selectNode('linkedhashmap')" style="width: 100%;">
+                                        <div class="node-title">LinkedHashMap</div>
+                                        <div class="node-subtitle">Insertion / Access Order LRU</div>
+                                    </div>
+                                </div>
+                                <div class="branch-group">
+                                    <div class="node category-map" onclick="selectNode('treemap')" style="width: 100%;">
+                                        <div class="node-title">TreeMap (NavigableMap)</div>
+                                        <div class="node-subtitle">Sorted Key-Value Red-Black Tree</div>
+                                    </div>
+                                    <div class="node category-map" onclick="selectNode('concurrenthashmap')" style="width: 100%;">
+                                        <div class="node-title">ConcurrentHashMap</div>
+                                        <div class="node-subtitle">Lock-striping / CAS Thread-Safe</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSPECTOR PANEL -->
+            <div class="inspector">
+                <div class="panel">
+                    <div class="inspector-header">
+                        <h3 class="inspector-title" id="insp-name">Iterable&lt;T&gt;</h3>
+                        <span class="badge accent" id="insp-category">Root Interface</span>
+                    </div>
+
+                    <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 16px;">
+                        <div class="prop-grid">
+                            <div class="prop-card">
+                                <div class="prop-label">Thread Safe</div>
+                                <div class="prop-value" id="insp-thread">No</div>
+                            </div>
+                            <div class="prop-card">
+                                <div class="prop-label">Allows Null</div>
+                                <div class="prop-value" id="insp-null">Depends</div>
+                            </div>
+                            <div class="prop-card">
+                                <div class="prop-label">Ordering</div>
+                                <div class="prop-value" id="insp-order">N/A</div>
+                            </div>
+                            <div class="prop-card">
+                                <div class="prop-label">Java Version</div>
+                                <div class="prop-value" id="insp-version">Java 1.5+</div>
+                            </div>
+                        </div>
+
+                        <div class="description-box" id="insp-desc">
+                            The root interface for all collection classes that can be iterated over using the enhanced for-loop syntax. Defines the iterator() method.
+                        </div>
+
+                        <div>
+                            <div class="prop-label" style="margin-bottom: 8px;">Key Methods / Signature</div>
+                            <pre class="code-preview" id="insp-code">public interface Iterable<T> {
+    Iterator<T> iterator();
+    default void forEach(Consumer<? super T> action);
+    default Spliterator<T> spliterator();
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: COMPLEXITY MATRIX -->
+        <div id="view-matrix" class="workspace hidden-view" style="grid-template-columns: 1fr;">
+            <div class="panel">
+                <h2>Time Complexity & Performance Characteristics</h2>
+                <div class="matrix-table-wrapper">
+                    <table class="matrix">
+                        <thead>
+                            <tr>
+                                <th>Collection</th>
+                                <th>Access (get/containsKey)</th>
+                                <th>Search</th>
+                                <th>Insertion</th>
+                                <th>Deletion</th>
+                                <th>Underlying Data Structure</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>ArrayList</code></td>
+                                <td>O(1)</td>
+                                <td>O(n)</td>
+                                <td>O(n) [O(1) amortized at end]</td>
+                                <td>O(n)</td>
+                                <td>Dynamic Array (Object[])</td>
+                            </tr>
+                            <tr>
+                                <td><code>LinkedList</code></td>
+                                <td>O(n)</td>
+                                <td>O(n)</td>
+                                <td>O(1) [at ends]</td>
+                                <td>O(1) [if node known]</td>
+                                <td>Doubly Linked List</td>
+                            </tr>
+                            <tr>
+                                <td><code>HashSet</code></td>
+                                <td>N/A</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>Hash Table (HashMap backed)</td>
+                            </tr>
+                            <tr>
+                                <td><code>TreeSet</code></td>
+                                <td>N/A</td>
+                                <td>O(log n)</td>
+                                <td>O(log n)</td>
+                                <td>O(log n)</td>
+                                <td>Red-Black Tree (TreeMap backed)</td>
+                            </tr>
+                            <tr>
+                                <td><code>ArrayDeque</code></td>
+                                <td>O(n)</td>
+                                <td>O(n)</td>
+                                <td>O(1) [amortized at ends]</td>
+                                <td>O(1) [at ends]</td>
+                                <td>Circular Array Buffer</td>
+                            </tr>
+                            <tr>
+                                <td><code>HashMap</code></td>
+                                <td>O(1)</td>
+                                <td>O(1) [Key]</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>Hash Buckets (Array + List + Tree)</td>
+                            </tr>
+                            <tr>
+                                <td><code>TreeMap</code></td>
+                                <td>O(log n)</td>
+                                <td>O(log n) [Key]</td>
+                                <td>O(log n)</td>
+                                <td>O(log n)</td>
+                                <td>Red-Black Tree</td>
+                            </tr>
+                            <tr>
+                                <td><code>ConcurrentHashMap</code></td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>O(1)</td>
+                                <td>Hash Buckets + CAS + Lock Striping</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: ALL IMPLEMENTATIONS CARDS -->
+        <div id="view-explorer" class="workspace hidden-view" style="grid-template-columns: 1fr;">
+            <div class="panel">
+                <h2>All Collections & Implementations</h2>
+
+                <div class="search-filter-bar">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by name, feature, or complexity..." oninput="filterCards()">
+                    <div class="filter-pills">
+                        <div class="filter-pill active" onclick="setFilter('all', this)">All</div>
+                        <div class="filter-pill" onclick="setFilter('list', this)">Lists</div>
+                        <div class="filter-pill" onclick="setFilter('set', this)">Sets</div>
+                        <div class="filter-pill" onclick="setFilter('queue', this)">Queues</div>
+                        <div class="filter-pill" onclick="setFilter('map', this)">Maps</div>
+                    </div>
+                </div>
+
+                <div class="cards-grid" id="cardsGrid">
+                    <!-- Cards populated via JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const collectionData = {
+            iterable: {
+                name: "Iterable<T>",
+                category: "Root Interface",
+                catClass: "accent",
+                thread: "No",
+                nullVal: "Depends",
+                order: "N/A",
+                version: "Java 1.5+",
+                desc: "The root interface for all collection classes that can be iterated over using the enhanced for-loop syntax. Defines the iterator() method.",
+                code: "public interface Iterable<T> {\n    Iterator<T> iterator();\n    default void forEach(Consumer<? super T> action);\n    default Spliterator<T> spliterator();\n}"
+            },
+            collection: {
+                name: "Collection<T>",
+                category: "Base Interface",
+                catClass: "accent",
+                thread: "No",
+                nullVal: "Depends",
+                order: "Depends",
+                version: "Java 1.2+",
+                desc: "The root interface of the collection hierarchy. A collection represents a group of objects, known as its elements. Some collections allow duplicate elements and others do not.",
+                code: "public interface Collection<T> extends Iterable<T> {\n    int size();\n    boolean isEmpty();\n    boolean add(T e);\n    boolean remove(Object o);\n    Iterator<T> iterator();\n}"
+            },
+            list: {
+                name: "List<T>",
+                category: "List Interface",
+                catClass: "list",
+                thread: "No",
+                nullVal: "Yes (Most)",
+                order: "Insertion Order",
+                version: "Java 1.2+",
+                desc: "An ordered collection (sometimes called a sequence). The user of this interface has precise control over where in the list each element is inserted and can access elements by their integer index.",
+                code: "public interface List<T> extends Collection<T> {\n    T get(int index);\n    T set(int index, T element);\n    void add(int index, T element);\n    T remove(int index);\n    int indexOf(Object o);\n}"
+            },
+            arraylist: {
+                name: "ArrayList",
+                category: "List Implementation",
+                catClass: "list",
+                thread: "No",
+                nullVal: "Yes (Multiple)",
+                order: "Insertion Order",
+                version: "Java 1.2+",
+                desc: "Resizable-array implementation of the List interface. Implements all optional list operations, and permits all elements, including null. Provides O(1) random access.",
+                code: "List<String> list = new ArrayList<>();\nlist.add(\"Java\");\nlist.add(\"Interview\");\nString item = list.get(0); // O(1)"
+            },
+            linkedlist: {
+                name: "LinkedList",
+                category: "List & Deque",
+                catClass: "list",
+                thread: "No",
+                nullVal: "Yes",
+                order: "Insertion Order",
+                version: "Java 1.2+",
+                desc: "Doubly-linked list implementation of the List and Deque interfaces. Implements all optional list operations, and permits all elements. Better for frequent insertions/deletions in the middle.",
+                code: "List<String> list = new LinkedList<>();\nlist.addFirst(\"Start\");\nlist.addLast(\"End\");"
+            },
+            vector: {
+                name: "Vector & Stack",
+                category: "Legacy List",
+                catClass: "list",
+                thread: "Yes (Synchronized)",
+                nullVal: "Yes",
+                order: "Insertion Order",
+                version: "Java 1.0+",
+                desc: "Synchronized dynamic array. Mostly superseded by ArrayList and ConcurrentLinkedQueue / CopyOnWriteArrayList in modern multi-threaded Java applications.",
+                code: "Vector<String> vector = new Vector<>();\n// Thread-safe operations with synchronized methods"
+            },
+            set: {
+                name: "Set<T>",
+                category: "Set Interface",
+                catClass: "set",
+                thread: "No",
+                nullVal: "At most one null",
+                order: "Unsorted / Sorted",
+                version: "Java 1.2+",
+                desc: "A collection that contains no duplicate elements. More formally, sets contain no pair of elements e1 and e2 such that e1.equals(e2), and at most one null element.",
+                code: "public interface Set<T> extends Collection<T> {\n    // Contract: no duplicate elements based on equals()\n}"
+            },
+            hashset: {
+                name: "HashSet",
+                category: "Set Implementation",
+                catClass: "set",
+                thread: "No",
+                nullVal: "One null allowed",
+                order: "None (Unordered)",
+                version: "Java 1.2+",
+                desc: "Implements the Set interface, backed by a hash table (actually a HashMap instance). Makes no guarantees as to the iteration order of the set.",
+                code: "Set<String> set = new HashSet<>();\nset.add(\"Apple\");\nboolean added = set.add(\"Apple\"); // returns false"
+            },
+            linkedhashset: {
+                name: "LinkedHashSet",
+                category: "Set Implementation",
+                catClass: "set",
+                thread: "No",
+                nullVal: "One null allowed",
+                order: "Insertion Order",
+                version: "Java 1.4+",
+                desc: "Hash table and linked list implementation of the Set interface, with predictable iteration order (maintains insertion order).",
+                code: "Set<String> set = new LinkedHashSet<>();\n// Maintains predictable insertion iteration order"
+            },
+            treeset: {
+                name: "TreeSet",
+                category: "Sorted Set",
+                catClass: "set",
+                thread: "No",
+                nullVal: "No (Throws NPE)",
+                order: "Sorted (Natural / Comparator)",
+                version: "Java 1.2+",
+                desc: "A NavigableSet implementation based on a TreeMap. Elements are ordered using their natural ordering or by a Comparator provided at set creation time.",
+                code: "NavigableSet<Integer> set = new TreeSet<>();\nset.add(5);\nset.add(1);\n// Automatically sorted: [1, 5]"
+            },
+            queue: {
+                name: "Queue<T> / Deque<T>",
+                category: "Queue Interface",
+                catClass: "queue",
+                thread: "No",
+                nullVal: "No (Usually)",
+                order: "FIFO / Priority",
+                version: "Java 1.5+",
+                desc: "A collection designed for holding elements prior to processing. Besides basic Collection operations, queues provide additional insertion, extraction, and inspection operations.",
+                code: "Queue<String> queue = new LinkedList<>();\nqueue.offer(\"task1\");\nString next = queue.poll();"
+            },
+            arraydeque: {
+                name: "ArrayDeque",
+                category: "Queue Implementation",
+                catClass: "queue",
+                thread: "No",
+                nullVal: "No",
+                order: "FIFO / Stack",
+                version: "Java 1.6+",
+                desc: "Resizable-array implementation of the Deque interface. ArrayDeques have no capacity restrictions and are generally faster than Stack when used as a stack, and faster than LinkedList when used as a queue.",
+                code: "Deque<String> stack = new ArrayDeque<>();\nstack.push(\"A\");\nstack.pop();"
+            },
+            priorityqueue: {
+                name: "PriorityQueue",
+                category: "Heap Implementation",
+                catClass: "queue",
+                thread: "No",
+                nullVal: "No",
+                order: "Priority Order",
+                version: "Java 1.5+",
+                desc: "An unbounded priority queue based on a priority heap. The elements of the priority queue are ordered according to their natural ordering or by a Comparator.",
+                code: "Queue<Integer> pq = new PriorityQueue<>();\npq.offer(10);\npq.offer(2);\nint min = pq.poll(); // returns 2"
+            },
+            map: {
+                name: "Map<K, V>",
+                category: "Map Interface",
+                catClass: "map",
+                thread: "No",
+                nullVal: "Depends on impl",
+                order: "Depends on impl",
+                version: "Java 1.2+",
+                desc: "An object that maps keys to values. A map cannot contain duplicate keys; each key can map to at most one value. (Separate hierarchy from Collection).",
+                code: "public interface Map<K, V> {\n    V get(Object key);\n    V put(K key, V value);\n    Set<K> keySet();\n    Collection<V> values();\n}"
+            },
+            hashmap: {
+                name: "HashMap",
+                category: "Map Implementation",
+                catClass: "map",
+                thread: "No",
+                nullVal: "One null key, multiple null values",
+                order: "None (Unordered)",
+                version: "Java 1.2+",
+                desc: "Hash table based implementation of the Map interface. Permits null values and the null key. From Java 8, buckets convert from LinkedList to Red-Black Tree when capacity exceeds 8.",
+                code: "Map<String, Integer> map = new HashMap<>();\nmap.put(\"Java\", 17);\nint val = map.get(\"Java\");"
+            },
+            linkedhashmap: {
+                name: "LinkedHashMap",
+                category: "Map Implementation",
+                catClass: "map",
+                thread: "No",
+                nullVal: "Allowed",
+                order: "Insertion or Access Order",
+                version: "Java 1.4+",
+                desc: "Hash table and linked list implementation of the Map interface, with predictable iteration order. Ideal for building LRU (Least Recently Used) caches.",
+                code: "Map<String, String> cache = new LinkedHashMap<>(16, 0.75f, true) {\n    protected boolean removeEldestEntry(Map.Entry eldest) {\n        return size() > 100;\n    }\n};"
+            },
+            treemap: {
+                name: "TreeMap",
+                category: "Sorted Map",
+                catClass: "map",
+                thread: "No",
+                nullVal: "No null keys",
+                order: "Sorted by Key",
+                version: "Java 1.2+",
+                desc: "A NavigableMap implementation based on a Red-Black tree. The map is sorted according to the natural ordering of its keys, or by a Comparator provided.",
+                code: "NavigableMap<String, String> map = new TreeMap<>();\nmap.put(\"z\", \"last\");\nmap.put(\"a\", \"first\"); // Sorted automatically"
+            },
+            concurrenthashmap: {
+                name: "ConcurrentHashMap",
+                category: "Concurrent Map",
+                catClass: "map",
+                thread: "Yes (Thread-Safe)",
+                nullVal: "No null keys or values",
+                order: "None",
+                version: "Java 1.5+",
+                desc: "A thread-safe implementation of Map supporting full concurrency of retrievals and high expected concurrency for updates. Uses CAS and lock-striping/bin-level locking.",
+                code: "ConcurrentMap<String, Integer> map = new ConcurrentHashMap<>();\nmap.putIfAbsent(\"counter\", 1);"
+            }
+        };
+
+        function selectNode(key) {
+            const data = collectionData[key];
+            if (!data) return;
+
+            // Highlight node in tree
+            document.querySelectorAll('.node').forEach(n => n.classList.remove('selected'));
+            event && event.currentTarget && event.currentTarget.classList.add('node.selected');
+
+            document.getElementById('insp-name').textContent = data.name;
+            document.getElementById('insp-category').textContent = data.category;
+            document.getElementById('insp-thread').textContent = data.thread;
+            document.getElementById('insp-null').textContent = data.nullVal;
+            document.getElementById('insp-order').textContent = data.order;
+            document.getElementById('insp-version').textContent = data.version;
+            document.getElementById('insp-desc').textContent = data.desc;
+            document.getElementById('insp-code').textContent = data.code;
+        }
+
+        function switchView(viewName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            document.getElementById('view-tree').classList.add('hidden-view');
+            document.getElementById('view-matrix').classList.add('hidden-view');
+            document.getElementById('view-explorer').classList.add('hidden-view');
+
+            document.getElementById('view-' + viewName).classList.remove('hidden-view');
+
+            if (viewName === 'explorer') {
+                renderCards('all');
+            }
+        }
+
+        function toggleSubNodes(nodeEl) {
+            nodeEl.classList.toggle('collapsed');
+            const branch = nodeEl.getAttribute('data-branch');
+            if (branch) {
+                const subNodes = nodeEl.nextElementSibling;
+                if (subNodes && subNodes.classList.contains('sub-nodes')) {
+                    subNodes.classList.toggle('collapsed');
+                }
+            } else {
+                // Map branch container
+                const nextBranch = nodeEl.nextElementSibling;
+                if (nextBranch) {
+                    nextBranch.classList.toggle('collapsed');
+                }
+            }
+        }
+
+        function expandAll() {
+            document.querySelectorAll('.node[data-branch]').forEach(n => n.classList.remove('collapsed'));
+            document.querySelectorAll('.sub-nodes').forEach(s => s.classList.remove('collapsed'));
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.node[data-branch]').forEach(n => n.classList.add('collapsed'));
+            document.querySelectorAll('.sub-nodes').forEach(s => s.classList.add('collapsed'));
+        }
+
+        function setFilter(filter, el) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            currentFilter = filter;
+            renderCards(filter, document.getElementById('searchInput').value);
+        }
+
+        function filterCards() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            renderCards(currentFilter, term);
+        }
+
+        function renderCards(filter, search = '') {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+
+            Object.keys(collectionData).forEach(key => {
+                const item = collectionData[key];
+                if (key === 'iterable' || key === 'collection') return;
+
+                // Category check
+                if (filter !== 'all') {
+                    if (filter === 'list' && !item.catClass.includes('list')) return;
+                    if (filter === 'set' && !item.catClass.includes('set')) return;
+                    if (filter === 'queue' && !item.catClass.includes('queue')) return;
+                    if (filter === 'map' && !item.catClass.includes('map')) return;
+                }
+
+                // Search check
+                if (search && !item.name.toLowerCase().includes(search) && !item.desc.toLowerCase().includes(search)) {
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'collection-card';
+                card.innerHTML = `
+                    <div class="card-header-row">
+                        <h3 class="card-title">${item.name}</h3>
+                        <span class="type-tag ${item.catClass}">${item.category}</span>
+                    </div>
+                    <p class="card-desc">${item.desc}</p>
+                    <div class="card-details">
+                        <div class="card-detail-item">
+                            <div class="card-detail-label">Thread Safe</div>
+                            <div class="card-detail-val">${item.thread.includes('Yes') ? 'Yes' : 'No'}</div>
+                        </div>
+                        <div class="card-detail-item">
+                            <div class="card-detail-label">Java Version</div>
+                            <div class="card-detail-val">${item.version}</div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
