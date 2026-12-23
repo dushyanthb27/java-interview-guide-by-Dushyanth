@@ -46,8 +46,10 @@
 
 > **Description:** Enables enhanced for-loops (`for (T x : collection)`) and stream spliterators.
 
-<details>
-<summary><b>📖 Iterable Methods</b></summary>
+<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+
+<details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
+<summary style="font-size: 1.05rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📖 1.0.1 Iterable Methods</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -57,13 +59,15 @@
 
 </details>
 
-<details open style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; margin-top: 12px;">
+<details open style="border-left: 3px solid #28a745; padding-left: 16px;">
 <summary style="font-size: 1.1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📂 1.1 Collection&lt;E&gt; extends Iterable&lt;T&gt; <span style="font-weight: normal; color: #6a737d; font-size: 0.9rem;">(Base Contract)</span></summary>
 
 > **Description:** Fundamental contract for single-element collections (size, add, remove, streams).
 
-<details>
-<summary><b>📖 Collection Methods</b></summary>
+<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+
+<details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
+<summary style="font-size: 1.05rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📖 1.1.0 Collection Methods</summary>
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -85,15 +89,15 @@
 
 </details>
 
-<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
-
 <details style="border-left: 3px solid #f9826c; padding-left: 16px;">
 <summary style="font-size: 1.05rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📁 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt; <span style="font-weight: normal; color: #6a737d; font-size: 0.85rem;">(Ordered Sequence)</span></summary>
 
 > **Contract:** Ordered sequence, index-based positional access, allows duplicate elements.
 
-<details>
-<summary><b>📖 List Methods & Java 21 Sequenced API</b></summary>
+<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+
+<details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📖 List Methods & Java 21 Sequenced API</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -106,14 +110,16 @@
 
 </details>
 
-<details>
-<summary><b>🔹 Concrete Implementations (ArrayList, LinkedList, Vector, Stack)</b></summary>
+<details style="border-left: 3px solid #28a745; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">🔹 Concrete Implementations (ArrayList, LinkedList, Vector, Stack)</summary>
 
 - **ArrayList&lt;E&gt;**: Resizable array. `O(1)` random access, `1.5×` capacity growth.
 - **LinkedList&lt;E&gt;**: Doubly-linked list. `O(1)` ends insertion, high memory overhead (~40 bytes/node).
 - **Vector&lt;E&gt; / Stack&lt;E&gt;**: Legacy synchronized array & LIFO stack.
 
 </details>
+
+</div>
 </details>
 
 <details style="border-left: 3px solid #db6d28; padding-left: 16px;">
@@ -121,8 +127,10 @@
 
 > **Contract:** Contains no duplicate elements based on `equals()`. At most one `null`.
 
-<details>
-<summary><b>📖 Set Methods</b></summary>
+<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+
+<details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📖 Set Methods</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -131,14 +139,16 @@
 
 </details>
 
-<details>
-<summary><b>🔹 Concrete Implementations (HashSet, LinkedHashSet, TreeSet)</b></summary>
+<details style="border-left: 3px solid #28a745; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">🔹 Concrete Implementations (HashSet, LinkedHashSet, TreeSet)</summary>
 
 - **HashSet&lt;E&gt;**: Backed by HashMap. `O(1)` average operations, unordered.
 - **LinkedHashSet&lt;E&gt;**: Maintains predictable insertion order via doubly-linked list.
 - **TreeSet&lt;E&gt;**: NavigableSet backed by Red-Black Tree. `O(log n)` sorted order.
 
 </details>
+
+</div>
 </details>
 
 <details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
@@ -146,8 +156,10 @@
 
 > **Contract:** Designed for holding elements prior to processing (FIFO or LIFO).
 
-<details>
-<summary><b>📖 Queue & Deque Methods</b></summary>
+<div style="margin-left: 20px; margin-top: 12px; display: flex; flex-direction: column; gap: 12px;">
+
+<details style="border-left: 3px solid #6f42c1; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">📖 Queue & Deque Methods</summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -157,20 +169,22 @@
 
 </details>
 
-<details>
-<summary><b>🔹 Concrete Implementations (ArrayDeque, PriorityQueue, BlockingQueue)</b></summary>
+<details style="border-left: 3px solid #28a745; padding-left: 16px;">
+<summary style="font-size: 1rem; font-weight: bold; cursor: pointer; padding: 6px 0;">🔹 Concrete Implementations (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
 
 - **ArrayDeque&lt;E&gt;**: Resizable circular array. Preferred over LinkedList for queues/stacks.
 - **PriorityQueue&lt;E&gt;**: Binary min/max heap. Priority ordered.
 - **BlockingQueue&lt;E&gt;**: Thread-safe queue with blocking `put()` and `take()`.
 
 </details>
+
+</div>
 </details>
 
 </div>
-
 </details>
 
+</div>
 </details>
 
 ---
