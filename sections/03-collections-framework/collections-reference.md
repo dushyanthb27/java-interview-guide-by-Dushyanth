@@ -16,7 +16,7 @@
 
 ## Visual Hierarchy
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────┐
 │                         Iterable<T>                                 │
 │                     (Root of everything)                            │
@@ -42,11 +42,10 @@
 ## Collection Interface Tree
 
 ### 🌳 1. Iterable&lt;T&gt;
-<details style="margin-left: 20px; border-left: 3px solid #0366d6; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Root Interface (Enables for-each loops)</summary>
+> **Root Interface** — Enables enhanced for-loops and stream spliterators
 
-<details style="margin-left: 20px; border-left: 3px solid #58a6ff; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Iterable Methods</summary>
+<details>
+<summary><b>Iterable Methods</b></summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -59,11 +58,10 @@
 ---
 
 ### 📦 1.1 Collection&lt;E&gt; extends Iterable&lt;T&gt;
-<details style="margin-left: 20px; border-left: 3px solid #28a745; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Base Interface for Single-Element Collections</summary>
+> **Base Interface** — Fundamental contract for single-element collections
 
-<details style="margin-left: 20px; border-left: 3px solid #85e89d; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Collection Methods</summary>
+<details>
+<summary><b>Collection Methods (Basic, Bulk, Streams, Array)</b></summary>
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -101,16 +99,11 @@
 
 ---
 
-#### Sub-interfaces of Collection&lt;E&gt;
+### 🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;
+> **Contract:** Ordered sequence, allows duplicate elements, index-based positional access
 
-<div style="margin-left: 20px; border-left: 3px solid #f9826c; padding-left: 16px; margin-top: 12px;">
-
-##### 🎯 1.1.1 List&lt;E&gt; extends Collection&lt;E&gt;
-<details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Ordered Sequence with Positional Access</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">List Methods</summary>
+<details>
+<summary><b>List Methods (Positional Access, Search, Range, Java 21)</b></summary>
 
 #### Positional Access
 | Method | Description | Complexity | Since |
@@ -158,36 +151,32 @@
 
 </details>
 
-###### List Implementations
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
+#### List Implementations
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*</summary>
+#### 🔹 ArrayList&lt;E&gt;
+> **Type:** Dynamic Array | **Random Access:** O(1) | **Since:** Java 1.2
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayList-Specific Methods & Info</summary>
+- **Fast random access**: `get(index)` is O(1)
+- **Fast append**: `add(e)` is amortized O(1)
+- **Slow insertion/deletion**: `add(0, e)` and `remove(0)` are O(n)
+- **Growth strategy**: Increases capacity by 1.5× when full
+- **Memory**: Highly compact (stores object references in contiguous array)
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
 | `ensureCapacity(int min)` | Pre-allocates array capacity | O(n) | 1.2 |
 | `trimToSize()` | Reduces capacity to current size | O(n) | 1.2 |
 
-**Key Characteristics:**
-- ✅ **Fast random access**: O(1) for `get(index)`
-- ✅ **Fast append**: O(1) amortized for `add(element)`
-- ❌ **Slow insertion/deletion**: O(n) for `add(0, element)` or `remove(0)`
-- 📊 **Growth strategy**: 1.5x capacity increase when full
-- 💾 **Memory**: Compact, only stores references + unused capacity
-</details>
+---
 
-</details>
+#### 🔹 LinkedList&lt;E&gt;
+> **Type:** Doubly-Linked List | **End Operations:** O(1) | **Since:** Java 1.2
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedList&lt;E&gt;** *(Doubly-linked list - O(1) operations at both ends)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedList-Specific Methods & Info</summary>
+- **Fast insertion/removal at ends**: O(1) for `addFirst()`, `addLast()`, `removeFirst()`
+- **Slow random access**: O(n) for `get(index)`
+- **Memory overhead**: ~40 bytes per node (vs 4–8 bytes in ArrayList)
+- **Cache locality**: Poor (nodes scattered across heap)
+- **Recommendation**: Prefer `ArrayDeque` for queue/stack operations
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
@@ -200,125 +189,90 @@
 | `push(E e)` | Stack push (addFirst) | O(1) | 1.6 |
 | `pop()` | Stack pop (removeFirst) | O(1) | 1.6 |
 
-**Key Characteristics:**
-- ✅ **Fast insertion/removal at ends**: O(1)
-- ❌ **Slow random access**: O(n) for `get(index)`
-- ❌ **High memory overhead**: ~40 bytes per Node (vs 4-8 for ArrayList)
-- ❌ **Poor cache locality**: Scattered memory layout
-- 💡 **Use case**: Rare! Prefer `ArrayDeque` for queue/stack operations
-</details>
+---
 
-</details>
+#### 🔹 Vector&lt;E&gt; &amp; Stack&lt;E&gt;
+> **Type:** Synchronized Dynamic Array / LIFO Stack | **Legacy:** Java 1.0
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 Vector&lt;E&gt;** *(Legacy Synchronized Resizable Array)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Vector-Specific Methods & Info</summary>
+- **Thread-safe**: Synchronizes on each method call (high lock contention overhead)
+- **Recommendation**: Use `ArrayList` for single-thread, or `ConcurrentLinkedQueue` / `CopyOnWriteArrayList` for multi-thread
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `addElement(E e)` | Legacy add method | O(1) | 1.0 |
-</details>
+| `addElement(E e)` | Vector legacy add | O(1) | 1.0 |
+| `push(E item)` | Stack push onto top | O(1) | 1.0 |
+| `pop()` | Stack pop from top | O(1) | 1.0 |
+| `peek()` | Stack inspect top element | O(1) | 1.0 |
 
-</details>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 Stack&lt;E&gt;** *(Legacy LIFO Stack extending Vector)*</summary>
+### 🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;
+> **Contract:** Unique elements only — no duplicates allowed based on `equals()`
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Stack-Specific Methods & Info</summary>
-
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `push(E item)` | Pushes onto stack | O(1) | 1.0 |
-| `pop()` | Pops from stack | O(1) | 1.0 |
-| `peek()` | Inspects top | O(1) | 1.0 |
-</details>
-
-</details>
-
-</details>
-
-</details>
-
-##### 🎯 1.1.2 Set&lt;E&gt; extends Collection&lt;E&gt;
-<details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Collection with Unique Elements (No Duplicates)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Set Methods</summary>
+<details>
+<summary><b>Set Methods &amp; Factory Methods</b></summary>
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
 | `Set.of(E...)` | Creates immutable set | O(n) | 9 |
 | `Set.copyOf(Collection)` | Immutable copy | O(n) | 10 |
 
-**Contract**: No duplicate elements allowed (based on `equals()`)
 </details>
 
-###### Set Implementations
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
+#### Set Implementations
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*</summary>
+#### 🔹 HashSet&lt;E&gt;
+> **Type:** Hash Table (HashMap backed) | **Complexity:** O(1) average | **Since:** Java 1.2
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashSet Characteristics</summary>
+- **Unordered**: Order is not guaranteed and can change over time
+- **Null support**: Permits at most one `null` element
+- **Performance**: Constant time O(1) for `add()`, `remove()`, and `contains()`
 
 | Operation | Complexity | Notes |
 |-----------|------------|-------|
-| `add(E e)` | O(1) avg | O(n) worst case (all collisions) |
+| `add(E e)` | O(1) avg | O(n) worst case with hash collisions |
 | `remove(Object o)` | O(1) avg | |
 | `contains(Object o)` | O(1) avg | |
 | Iteration | O(capacity + n) | Iterates over entire hash table |
-</details>
 
-</details>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashSet&lt;E&gt;** *(Maintains insertion order via doubly-linked list)*</summary>
+#### 🔹 LinkedHashSet&lt;E&gt;
+> **Type:** Hash Table + Doubly-Linked List | **Order:** Insertion Order | **Since:** Java 1.4
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashSet Characteristics</summary>
+- **Predictable ordering**: Iterates in exact insertion order
+- **Performance**: O(1) operations with slight memory overhead for linked pointers
 
 | Operation | Complexity | Notes |
 |-----------|------------|-------|
 | `add(E e)` | O(1) | |
 | `remove(Object o)` | O(1) | |
 | `contains(Object o)` | O(1) | |
-| Iteration | O(n) | Predictable insertion order |
-</details>
+| Iteration | O(n) | Iterates via doubly-linked list |
 
-</details>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeSet&lt;E&gt; implements NavigableSet&lt;E&gt;** *(Red-Black tree - sorted order)*</summary>
+#### 🌲 TreeSet&lt;E&gt; (implements NavigableSet&lt;E&gt;)
+> **Type:** Red-Black Tree | **Order:** Sorted (Natural / Comparator) | **Since:** Java 1.2
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeSet & NavigableSet Methods</summary>
+- **Sorted**: Maintains ascending order of elements
+- **Complexity**: Guarantees O(log n) time for `add()`, `remove()`, and `contains()`
+- **Null disallowed**: Throws `NullPointerException` on `null` in natural ordering
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `first()` / `last()` | Returns smallest/largest element | O(log n) | 1.2 |
-| `lower(E)` / `higher(E)` | Greatest < e / Smallest > e | O(log n) | 6 |
-| `floor(E)` / `ceiling(E)` | Greatest <= e / Smallest >= e | O(log n) | 6 |
-| `subSet(E, E)` | Range view | O(log n) | 1.2 |
-</details>
+| `first()` / `last()` | Smallest and largest element | O(log n) | 1.2 |
+| `lower(E)` / `higher(E)` | Greatest &lt; e / Smallest &gt; e | O(log n) | 6 |
+| `floor(E)` / `ceiling(E)` | Greatest &le; e / Smallest &ge; e | O(log n) | 6 |
+| `subSet(E from, E to)` | Range view | O(log n) | 1.2 |
 
-</details>
+---
 
-</details>
+### 🔄 1.1.3 Queue&lt;E&gt; &amp; Deque&lt;E&gt; extends Collection&lt;E&gt;
+> **Contract:** FIFO processing (Queue) and double-ended operations (Deque)
 
-</details>
-
-##### 🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;
-<details style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">FIFO Collection & Double-Ended Queue</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Queue & Deque Methods</summary>
+<details>
+<summary><b>Queue &amp; Deque Methods</b></summary>
 
 #### Queue Operations
 | Throws Exception | Returns Special Value | Description | Complexity |
@@ -333,75 +287,54 @@
 | `offerFirst(E e) / offerLast(E e)` | Add at ends | O(1) | 1.6 |
 | `pollFirst() / pollLast()` | Remove from ends | O(1) | 1.6 |
 | `push(E e) / pop()` | Stack operations | O(1) | 1.6 |
-</details>
-
-###### Queue Implementations
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
-- ✅ Faster than LinkedList (better cache locality)
-- ✅ Preferred for Stack/Queue
-- ❌ No null elements allowed
-</details>
 
 </details>
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*</summary>
+#### Queue Implementations
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
+#### 🔹 ArrayDeque&lt;E&gt;
+> **Type:** Circular Resizable Array | **Preferred For:** Queue &amp; Stack | **Since:** Java 1.6
+
+- **Fastest Queue/Stack**: Significantly faster than `LinkedList` (better cache locality, zero node overhead)
+- **Unbounded**: Grows as needed
+- **Null disallowed**: Throws `NullPointerException` on `null`
+
+---
+
+#### 🌲 PriorityQueue&lt;E&gt;
+> **Type:** Binary Heap | **Order:** Priority Order (Min/Max Heap) | **Since:** Java 1.5
+
+- **Priority ordering**: Elements are ordered by natural ordering or custom `Comparator`
+- **Head is minimum**: `peek()` and `poll()` return the lowest element in O(1) and O(log n)
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `offer(E e)` | Insert with priority | O(log n) | 1.5 |
-| `poll()` | Remove min/max element | O(log n) | 1.5 |
-| `peek()` | View min/max element | O(1) | 1.5 |
-</details>
+| `offer(E e)` | Insert element with priority | O(log n) | 1.5 |
+| `poll()` | Remove and return minimum element | O(log n) | 1.5 |
+| `peek()` | Inspect minimum element without removing | O(1) | 1.5 |
 
-</details>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*</summary>
+#### 🔒 BlockingQueue&lt;E&gt;
+> **Type:** Thread-Safe Queue with Blocking Operations | **Since:** Java 1.5
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+- **Concurrency primitives**: `put(e)` blocks until space is available; `take()` blocks until an element is present
+- **Standard Implementations**: `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `put(E e)` | Blocks if full | O(1) | 1.5 |
-| `take()` | Blocks if empty | O(1) | 1.5 |
-
-**Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
-</details>
-
-</details>
-
-</details>
-
-</details>
-
-</div>
-
-</details>
-
-</details>
+| `put(E e)` | Inserts element, blocks if full | O(1) | 1.5 |
+| `take()` | Retrieves element, blocks if empty | O(1) | 1.5 |
 
 ---
 
 ## Map Interface Tree
 
 ### 🗺️ 2. Map&lt;K,V&gt;
-<details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Separate Hierarchy (Key-Value Pairs)</summary>
+> **Contract:** Key-to-value mappings. Keys are unique; lives in a **separate hierarchy** from `Collection`
 
-<details style="margin-left: 20px; border-left: 3px solid #f66a0a; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">Map Methods</summary>
+<details>
+<summary><b>Map Methods (CRUD, Bulk, Java 8 Functional)</b></summary>
 
 #### Basic Operations
 | Method | Description | Complexity | Since |
@@ -419,66 +352,53 @@
 | `putIfAbsent(K, V)` | Puts only if key absent | O(1) | 8 |
 | `computeIfAbsent(K, Function)` | Computes value if absent | O(1) | 8 |
 | `merge(K, V, BiFunction)` | Merges values | O(1) | 8 |
-</details>
-
-###### Map Implementations
-<details style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
-- Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
-- Allows one null key and multiple null values
-- Load factor: 0.75 (resizes when 75% full)
-</details>
 
 </details>
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*</summary>
+#### Map Implementations
 
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
-- Supports access-order mode for LRU cache (`removeEldestEntry()`)
-</details>
+#### 🔹 HashMap&lt;K,V&gt;
+> **Type:** Hash Table with Treeification | **Complexity:** O(1) average | **Since:** Java 1.2
 
-</details>
+- **Treeification (Java 8+)**: Bucket turns from LinkedList to Red-Black tree when entries &gt; 8 and capacity &ge; 64
+- **Null support**: Allows one `null` key and multiple `null` values
+- **Load factor**: Default 0.75 (resizes capacity 2× when 75% full)
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*</summary>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+#### 🔹 LinkedHashMap&lt;K,V&gt;
+> **Type:** Hash Table + Linked List | **Order:** Insertion or Access Order | **Since:** Java 1.4
+
+- **Order preservation**: Maintains double-linked list running through all entries
+- **LRU Cache**: Supports access-order mode to easily implement LRU cache via `removeEldestEntry()`
+
+---
+
+#### 🌲 TreeMap&lt;K,V&gt; (implements NavigableMap&lt;K,V&gt;)
+> **Type:** Red-Black Tree | **Order:** Sorted by Key | **Since:** Java 1.2
+
+- **Key sorting**: Sorted according to the natural ordering of keys or custom `Comparator`
+- **Complexity**: Guarantees O(log n) time for `get()`, `put()`, `remove()`, and `containsKey()`
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
+| `firstKey()` / `lastKey()` | Smallest and largest key | O(log n) | 1.2 |
 | `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
-| `subMap(K, K)` | Range view | O(log n) | 1.2 |
-</details>
+| `subMap(K from, K to)` | Range submap view | O(log n) | 1.2 |
 
-</details>
+---
 
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*</summary>
+#### 🔒 ConcurrentHashMap&lt;K,V&gt;
+> **Type:** Concurrent Hash Table | **Thread-Safe:** CAS + Synchronized Buckets | **Since:** Java 1.5
 
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+- **Lock-free reads**: Read operations (`get()`) are completely non-blocking
+- **Striped writes**: Locks only individual bucket head nodes during writes, allowing high concurrent throughput
+- **Null disallowed**: Disallows both `null` keys and `null` values
 
 | Method | Description | Complexity | Since |
 |--------|-------------|------------|-------|
-| `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
-| `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
-</details>
-
-</details>
-
-</details>
-
-</details>
+| `putIfAbsent(K, V)` | Atomic conditional insert | O(1) | 1.5 |
+| `replace(K, oldVal, newVal)` | Atomic conditional update | O(1) | 1.5 |
 
 ---
 
@@ -518,227 +438,7 @@
 
 ## 🔗 Related Resources
 
-- [Interactive Collections Hierarchy Mind Map](./collections-mindmap.html) - Visual interactive tree
-- [Collection Performance Comparison](./18-collection-performance.md) - Detailed benchmarks
-- [Thread-Safe Collections](./19-thread-safe-collections.md) - Concurrent collections guide
-
----
-
-[← Back to Collections Framework](./README.md) | [Home](../../README.md)
-  | `floor(E)` / `ceiling(E)` | Greatest <= e / Smallest >= e | O(log n) | 6 |
-  | `subSet(E, E)` | Range view | O(log n) | 1.2 |
-  </details>
-
-</details>
-
-</details>
-
-##### 🔄 1.1.3 Queue&lt;E&gt; & Deque&lt;E&gt; extends Collection&lt;E&gt;
-<details open style="margin-left: 20px; border-left: 3px solid #ffa29c; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">FIFO Collection & Double-Ended Queue</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #db6d28; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 4px 0;">Queue & Deque Methods</summary>
-
-#### Queue Operations
-| Throws Exception | Returns Special Value | Description | Complexity |
-|------------------|----------------------|-------------|------------|
-| `add(E e)` | `offer(E e)` | Insert element | O(1) |
-| `remove()` | `poll()` | Remove & return head | O(1) |
-| `element()` | `peek()` | Return head (no removal) | O(1) |
-
-#### Deque Operations (Double-Ended Queue)
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `offerFirst(E e) / offerLast(E e)` | Add at ends | O(1) | 1.6 |
-| `pollFirst() / pollLast()` | Remove from ends | O(1) | 1.6 |
-| `push(E e) / pop()` | Stack operations | O(1) | 1.6 |
-</details>
-
-###### Queue Implementations
-<details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
-- ✅ Faster than LinkedList (better cache locality)
-- ✅ Preferred for Stack/Queue
-- ❌ No null elements allowed
-</details>
-
-</details>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
-
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `offer(E e)` | Insert with priority | O(log n) | 1.5 |
-| `poll()` | Remove min/max element | O(log n) | 1.5 |
-| `peek()` | View min/max element | O(1) | 1.5 |
-</details>
-
-</details>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
-
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `put(E e)` | Blocks if full | O(1) | 1.5 |
-| `take()` | Blocks if empty | O(1) | 1.5 |
-
-**Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
-</details>
-
-</details>
-
-</details>
-
-</details>
-
-</div>
-
-</details>
-
-</details>
-
----
-
-## Map Interface Tree
-
-### 🗺️ 2. Map&lt;K,V&gt;
-<details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px 0;">Separate Hierarchy (Key-Value Pairs)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #f66a0a; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">Map Methods</summary>
-
-#### Basic Operations
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `put(K key, V value)` | Adds or replaces entry | O(1) HashMap | 1.2 |
-| `get(Object key)` | Gets value by key | O(1) HashMap | 1.2 |
-| `remove(Object key)` | Removes entry | O(1) HashMap | 1.2 |
-| `containsKey(Object key)` | Checks if key exists | O(1) HashMap | 1.2 |
-| `size()` | Returns entry count | O(1) | 1.2 |
-
-#### Java 8+ Functional Methods
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `getOrDefault(K, V)` | Gets value or default | O(1) | 8 |
-| `putIfAbsent(K, V)` | Puts only if key absent | O(1) | 8 |
-| `computeIfAbsent(K, Function)` | Computes value if absent | O(1) | 8 |
-| `merge(K, V, BiFunction)` | Merges values | O(1) | 8 |
-</details>
-
-###### Map Implementations
-<details open style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
-- Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
-- Allows one null key and multiple null values
-- Load factor: 0.75 (resizes when 75% full)
-</details>
-
-</details>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
-- Supports access-order mode for LRU cache (`removeEldestEntry()`)
-</details>
-
-</details>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
-
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
-| `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
-| `subMap(K, K)` | Range view | O(log n) | 1.2 |
-</details>
-
-</details>
-
-<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
-<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*</summary>
-
-<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
-
-| Method | Description | Complexity | Since |
-|--------|-------------|------------|-------|
-| `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
-| `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
-</details>
-
-</details>
-
-</details>
-
-</details>
-
----
-
-## Quick Reference by Complexity
-
-### ⚡ O(1) - Constant Time Operations
-- **ArrayList**: `get(index)`, `set()`, `add(e)` (amortized)
-- **LinkedList**: `addFirst()`, `addLast()`, `removeFirst()`, `removeLast()`
-- **HashSet / HashMap**: `add()`, `remove()`, `contains()`, `get()`, `put()`
-- **ArrayDeque**: `offer()`, `poll()`, `peek()`, `push()`, `pop()`
-
-### 📊 O(n) - Linear Time Operations
-- **All Collections**: `contains(o)` (non-hash), `remove(o)`, `clear()`, `toArray()`
-- **ArrayList**: `add(index, e)`, `remove(index)`, `indexOf()`
-
-### 🌲 O(log n) - Logarithmic Time (Sorted Structures)
-- **TreeSet / TreeMap**: `add()`, `put()`, `remove()`, `first()`, `last()`, `floor()`, `ceiling()`
-- **PriorityQueue**: `offer()`, `poll()`
-
-### 🐌 O(n log n) - Linearithmic Time
-- `List.sort(Comparator)` / `Collections.sort(List)` (TimSort algorithm)
-
----
-
-## Method Index
-
-### By Java Version
-- **Java 1.2**: `Collection`, `List`, `Set`, `Map`, `ArrayList`, `LinkedList`, `HashSet`, `TreeSet`, `HashMap`, `TreeMap`
-- **Java 1.5**: `Queue`, `PriorityQueue`, `ConcurrentHashMap`, `BlockingQueue`
-- **Java 1.6**: `NavigableSet`, `NavigableMap`, `Deque`, `ArrayDeque`, `floor()`, `ceiling()`
-- **Java 8**: `forEach()`, `removeIf()`, `replaceAll()`, `stream()`, `computeIfAbsent()`, `merge()`
-- **Java 9**: `List.of()`, `Set.of()`, `Map.of()`
-- **Java 10**: `List.copyOf()`, `Set.copyOf()`, `Map.copyOf()`
-- **Java 21**: `SequencedCollection`, `SequencedSet`, `SequencedMap`, `getFirst()`, `getLast()`, `reversed()`
-
----
-
-## 🔗 Related Resources
-
-- [Interactive Collections Hierarchy Mind Map](./collections-mindmap.html) - Visual interactive tree
+- [Interactive Collections Explorer](../../java_collections_explorer.html) - Visual interactive tree & matrix
 - [Collection Performance Comparison](./18-collection-performance.md) - Detailed benchmarks
 - [Thread-Safe Collections](./19-thread-safe-collections.md) - Concurrent collections guide
 
