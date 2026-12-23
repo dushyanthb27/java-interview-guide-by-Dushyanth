@@ -162,65 +162,81 @@
 <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayList, LinkedList, Vector, Stack)</summary>
 
-- **🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayList-Specific Methods & Info</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayList&lt;E&gt;** *(Resizable array implementation - O(1) random access)*</summary>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `ensureCapacity(int min)` | Pre-allocates array capacity | O(n) | 1.2 |
-  | `trimToSize()` | Reduces capacity to current size | O(n) | 1.2 |
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayList-Specific Methods & Info</summary>
 
-  **Key Characteristics:**
-  - ✅ **Fast random access**: O(1) for `get(index)`
-  - ✅ **Fast append**: O(1) amortized for `add(element)`
-  - ❌ **Slow insertion/deletion**: O(n) for `add(0, element)` or `remove(0)`
-  - 📊 **Growth strategy**: 1.5x capacity increase when full
-  - 💾 **Memory**: Compact, only stores references + unused capacity
-  </details>
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `ensureCapacity(int min)` | Pre-allocates array capacity | O(n) | 1.2 |
+| `trimToSize()` | Reduces capacity to current size | O(n) | 1.2 |
 
-- **🔹 LinkedList&lt;E&gt;** *(Doubly-linked list - O(1) operations at both ends)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedList-Specific Methods & Info</summary>
+**Key Characteristics:**
+- ✅ **Fast random access**: O(1) for `get(index)`
+- ✅ **Fast append**: O(1) amortized for `add(element)`
+- ❌ **Slow insertion/deletion**: O(n) for `add(0, element)` or `remove(0)`
+- 📊 **Growth strategy**: 1.5x capacity increase when full
+- 💾 **Memory**: Compact, only stores references + unused capacity
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `addFirst(E e)` | Adds to head | O(1) | 1.2 |
-  | `addLast(E e)` | Adds to tail | O(1) | 1.2 |
-  | `getFirst()` | Gets head element | O(1) | 1.2 |
-  | `getLast()` | Gets tail element | O(1) | 1.2 |
-  | `removeFirst()` | Removes head | O(1) | 1.2 |
-  | `removeLast()` | Removes tail | O(1) | 1.2 |
-  | `push(E e)` | Stack push (addFirst) | O(1) | 1.6 |
-  | `pop()` | Stack pop (removeFirst) | O(1) | 1.6 |
+</details>
 
-  **Key Characteristics:**
-  - ✅ **Fast insertion/removal at ends**: O(1)
-  - ❌ **Slow random access**: O(n) for `get(index)`
-  - ❌ **High memory overhead**: ~40 bytes per Node (vs 4-8 for ArrayList)
-  - ❌ **Poor cache locality**: Scattered memory layout
-  - 💡 **Use case**: Rare! Prefer `ArrayDeque` for queue/stack operations
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedList&lt;E&gt;** *(Doubly-linked list - O(1) operations at both ends)*</summary>
 
-- **🔹 Vector&lt;E&gt;** *(Legacy Synchronized Resizable Array)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Vector-Specific Methods & Info</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedList-Specific Methods & Info</summary>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `addElement(E e)` | Legacy add method | O(1) | 1.0 |
-  </details>
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `addFirst(E e)` | Adds to head | O(1) | 1.2 |
+| `addLast(E e)` | Adds to tail | O(1) | 1.2 |
+| `getFirst()` | Gets head element | O(1) | 1.2 |
+| `getLast()` | Gets tail element | O(1) | 1.2 |
+| `removeFirst()` | Removes head | O(1) | 1.2 |
+| `removeLast()` | Removes tail | O(1) | 1.2 |
+| `push(E e)` | Stack push (addFirst) | O(1) | 1.6 |
+| `pop()` | Stack pop (removeFirst) | O(1) | 1.6 |
 
-- **🔹 Stack&lt;E&gt;** *(Legacy LIFO Stack extending Vector)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Stack-Specific Methods & Info</summary>
+**Key Characteristics:**
+- ✅ **Fast insertion/removal at ends**: O(1)
+- ❌ **Slow random access**: O(n) for `get(index)`
+- ❌ **High memory overhead**: ~40 bytes per Node (vs 4-8 for ArrayList)
+- ❌ **Poor cache locality**: Scattered memory layout
+- 💡 **Use case**: Rare! Prefer `ArrayDeque` for queue/stack operations
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `push(E item)` | Pushes onto stack | O(1) | 1.0 |
-  | `pop()` | Pops from stack | O(1) | 1.0 |
-  | `peek()` | Inspects top | O(1) | 1.0 |
-  </details>
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 Vector&lt;E&gt;** *(Legacy Synchronized Resizable Array)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Vector-Specific Methods & Info</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `addElement(E e)` | Legacy add method | O(1) | 1.0 |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 Stack&lt;E&gt;** *(Legacy LIFO Stack extending Vector)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">Stack-Specific Methods & Info</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `push(E item)` | Pushes onto stack | O(1) | 1.0 |
+| `pop()` | Pops from stack | O(1) | 1.0 |
+| `peek()` | Inspects top | O(1) | 1.0 |
+</details>
+
+</details>
 
 </details>
 
@@ -245,41 +261,53 @@
 <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashSet, LinkedHashSet, TreeSet)</summary>
 
-- **🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashSet Characteristics</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashSet&lt;E&gt;** *(Backed by HashMap - unordered, O(1) operations)*</summary>
 
-  | Operation | Complexity | Notes |
-  |-----------|------------|-------|
-  | `add(E e)` | O(1) avg | O(n) worst case (all collisions) |
-  | `remove(Object o)` | O(1) avg | |
-  | `contains(Object o)` | O(1) avg | |
-  | Iteration | O(capacity + n) | Iterates over entire hash table |
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashSet Characteristics</summary>
 
-- **🔹 LinkedHashSet&lt;E&gt;** *(Maintains insertion order via doubly-linked list)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashSet Characteristics</summary>
+| Operation | Complexity | Notes |
+|-----------|------------|-------|
+| `add(E e)` | O(1) avg | O(n) worst case (all collisions) |
+| `remove(Object o)` | O(1) avg | |
+| `contains(Object o)` | O(1) avg | |
+| Iteration | O(capacity + n) | Iterates over entire hash table |
+</details>
 
-  | Operation | Complexity | Notes |
-  |-----------|------------|-------|
-  | `add(E e)` | O(1) | |
-  | `remove(Object o)` | O(1) | |
-  | `contains(Object o)` | O(1) | |
-  | Iteration | O(n) | Predictable insertion order |
-  </details>
+</details>
 
-- **🌲 TreeSet&lt;E&gt; implements NavigableSet&lt;E&gt;** *(Red-Black tree - sorted order)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeSet & NavigableSet Methods</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashSet&lt;E&gt;** *(Maintains insertion order via doubly-linked list)*</summary>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `first()` / `last()` | Returns smallest/largest element | O(log n) | 1.2 |
-  | `lower(E)` / `higher(E)` | Greatest < e / Smallest > e | O(log n) | 6 |
-  | `floor(E)` / `ceiling(E)` | Greatest <= e / Smallest >= e | O(log n) | 6 |
-  | `subSet(E, E)` | Range view | O(log n) | 1.2 |
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashSet Characteristics</summary>
+
+| Operation | Complexity | Notes |
+|-----------|------------|-------|
+| `add(E e)` | O(1) | |
+| `remove(Object o)` | O(1) | |
+| `contains(Object o)` | O(1) | |
+| Iteration | O(n) | Predictable insertion order |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeSet&lt;E&gt; implements NavigableSet&lt;E&gt;** *(Red-Black tree - sorted order)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeSet & NavigableSet Methods</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `first()` / `last()` | Returns smallest/largest element | O(log n) | 1.2 |
+| `lower(E)` / `higher(E)` | Greatest < e / Smallest > e | O(log n) | 6 |
+| `floor(E)` / `ceiling(E)` | Greatest <= e / Smallest >= e | O(log n) | 6 |
+| `subSet(E, E)` | Range view | O(log n) | 1.2 |
+</details>
+
+</details>
 
 </details>
 
@@ -311,36 +339,48 @@
 <details style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
 
-- **🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
-  - ✅ Faster than LinkedList (better cache locality)
-  - ✅ Preferred for Stack/Queue
-  - ❌ No null elements allowed
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*</summary>
 
-- **🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
+- ✅ Faster than LinkedList (better cache locality)
+- ✅ Preferred for Stack/Queue
+- ❌ No null elements allowed
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `offer(E e)` | Insert with priority | O(log n) | 1.5 |
-  | `poll()` | Remove min/max element | O(log n) | 1.5 |
-  | `peek()` | View min/max element | O(1) | 1.5 |
-  </details>
+</details>
 
-- **🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*</summary>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `put(E e)` | Blocks if full | O(1) | 1.5 |
-  | `take()` | Blocks if empty | O(1) | 1.5 |
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
 
-  **Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
-  </details>
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `offer(E e)` | Insert with priority | O(log n) | 1.5 |
+| `poll()` | Remove min/max element | O(log n) | 1.5 |
+| `peek()` | View min/max element | O(1) | 1.5 |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `put(E e)` | Blocks if full | O(1) | 1.5 |
+| `take()` | Blocks if empty | O(1) | 1.5 |
+
+**Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
+</details>
+
+</details>
 
 </details>
 
@@ -385,40 +425,56 @@
 <details style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
 
-- **🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
-  - Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
-  - Allows one null key and multiple null values
-  - Load factor: 0.75 (resizes when 75% full)
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*</summary>
 
-- **🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
-  - Supports access-order mode for LRU cache (`removeEldestEntry()`)
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
+- Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
+- Allows one null key and multiple null values
+- Load factor: 0.75 (resizes when 75% full)
+</details>
 
-- **🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
-  | `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
-  | `subMap(K, K)` | Range view | O(log n) | 1.2 |
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*</summary>
 
-- **🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
+- Supports access-order mode for LRU cache (`removeEldestEntry()`)
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
-  | `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
-  </details>
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
+| `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
+| `subMap(K, K)` | Range view | O(log n) | 1.2 |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
+| `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
+</details>
+
+</details>
 
 </details>
 
@@ -503,36 +559,48 @@
 <details open style="margin-left: 20px; border-left: 3px solid #e36209; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (ArrayDeque, PriorityQueue, BlockingQueue)</summary>
 
-- **🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
-  - ✅ Faster than LinkedList (better cache locality)
-  - ✅ Preferred for Stack/Queue
-  - ❌ No null elements allowed
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 ArrayDeque&lt;E&gt;** *(Resizable circular array - Preferred Queue/Stack)*</summary>
 
-- **🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ArrayDeque Characteristics</summary>
+- ✅ Faster than LinkedList (better cache locality)
+- ✅ Preferred for Stack/Queue
+- ❌ No null elements allowed
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `offer(E e)` | Insert with priority | O(log n) | 1.5 |
-  | `poll()` | Remove min/max element | O(log n) | 1.5 |
-  | `peek()` | View min/max element | O(1) | 1.5 |
-  </details>
+</details>
 
-- **🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*
-  <details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 PriorityQueue&lt;E&gt;** *(Binary min/max heap - priority-ordered)*</summary>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `put(E e)` | Blocks if full | O(1) | 1.5 |
-  | `take()` | Blocks if empty | O(1) | 1.5 |
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">PriorityQueue Methods</summary>
 
-  **Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
-  </details>
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `offer(E e)` | Insert with priority | O(log n) | 1.5 |
+| `poll()` | Remove min/max element | O(log n) | 1.5 |
+| `peek()` | View min/max element | O(1) | 1.5 |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 BlockingQueue&lt;E&gt;** *(Thread-safe queue with blocking put/take)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">BlockingQueue Methods & Implementations</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `put(E e)` | Blocks if full | O(1) | 1.5 |
+| `take()` | Blocks if empty | O(1) | 1.5 |
+
+**Implementations:** `ArrayBlockingQueue`, `LinkedBlockingQueue`, `SynchronousQueue`
+</details>
+
+</details>
 
 </details>
 
@@ -577,40 +645,56 @@
 <details open style="margin-left: 20px; border-left: 3px solid #b08800; padding-left: 16px; margin-top: 8px;">
 <summary style="font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px 0;">Concrete Classes (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)</summary>
 
-- **🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
-  - Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
-  - Allows one null key and multiple null values
-  - Load factor: 0.75 (resizes when 75% full)
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 HashMap&lt;K,V&gt;** *(Hash table with treeification - unordered, O(1))*</summary>
 
-- **🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
-  - Supports access-order mode for LRU cache (`removeEldestEntry()`)
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">HashMap Internals & Characteristics</summary>
+- Treeifies to Red-Black tree when bucket > 8 entries (Java 8+)
+- Allows one null key and multiple null values
+- Load factor: 0.75 (resizes when 75% full)
+</details>
 
-- **🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
-  | `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
-  | `subMap(K, K)` | Range view | O(log n) | 1.2 |
-  </details>
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔹 LinkedHashMap&lt;K,V&gt;** *(Maintains insertion or access order)*</summary>
 
-- **🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*
-  <details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
-  <summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">LinkedHashMap & LRU Cache</summary>
+- Supports access-order mode for LRU cache (`removeEldestEntry()`)
+</details>
 
-  | Method | Description | Complexity | Since |
-  |--------|-------------|------------|-------|
-  | `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
-  | `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
-  </details>
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🌲 TreeMap&lt;K,V&gt; implements NavigableMap&lt;K,V&gt;** *(Red-Black tree, sorted by keys)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">TreeMap Methods</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `firstKey()` / `lastKey()` | Smallest/largest key | O(log n) | 1.2 |
+| `floorKey()` / `ceilingKey()` | Nearest key queries | O(log n) | 6 |
+| `subMap(K, K)` | Range view | O(log n) | 1.2 |
+</details>
+
+</details>
+
+<details style="margin-left: 20px; border-left: 3px solid #ff7b72; padding-left: 16px; margin-top: 8px;">
+<summary style="font-size: 16px; font-weight: bold; cursor: pointer; padding: 6px 0;">**🔒 ConcurrentHashMap&lt;K,V&gt;** *(Thread-safe with lock-free reads & CAS writes)*</summary>
+
+<details style="margin-left: 20px; border-left: 3px solid #ffd33d; padding-left: 16px; margin-top: 6px;">
+<summary style="font-size: 15px; font-weight: bold; cursor: pointer; padding: 4px 0;">ConcurrentHashMap Methods</summary>
+
+| Method | Description | Complexity | Since |
+|--------|-------------|------------|-------|
+| `putIfAbsent(K, V)` | Atomic conditional put | O(1) | 1.5 |
+| `replace(K, oldV, newV)` | Atomic conditional replace | O(1) | 1.5 |
+</details>
+
+</details>
 
 </details>
 
